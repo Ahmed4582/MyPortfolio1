@@ -44,7 +44,7 @@
     "title": "Muro Perfume E-commerce Website",
     "description": "A high-end e-commerce platform for a luxury perfume brand, featuring a visually rich interface, seamless navigation, and optimized performance to enhance the online shopping experience.",
     "image": "https://image2url.com/r2/default/images/1774712840555-e8626e04-a956-4edd-abd2-338969a27382.png",
-    "live_url": "http://murokw.com/",
+    "live_url": "https://murokw.com/",
     "github_url": "https://github.com/Ahmed4582/mourEcommerce",
     "technologies": ["Next.js", "React", "Tailwind CSS"],
     "case_study": "Luxury and modern UI design. Product listing and browsing system. Responsive design for all devices. Optimized performance and fast loading. User-friendly shopping experience."

@@ -5,7 +5,7 @@ export const useScrollSpy = () => {
 
   useEffect(() => {
     const main = document.querySelector("main");
-    const sections = Array.from(main?.querySelectorAll("[id]") || []);
+    const sections = Array.from(main?.querySelectorAll(":scope > section[id]") || []);
 
     if (sections.length === 0 || !("IntersectionObserver" in window)) {
       return undefined;

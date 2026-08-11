@@ -89,6 +89,9 @@ const ProjectModal = ({ projects, modalIndex, onClose, onPrev, onNext }) => {
               <img
                 src={project.image || "/images/placeholder.jpg"}
                 alt={project.title}
+                width="1600"
+                height="900"
+                decoding="async"
                 className="h-full max-h-[480px] w-full object-cover lg:max-h-none"
                 onError={(e) => { e.currentTarget.src = "/images/placeholder.jpg"; }}
               />
