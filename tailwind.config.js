@@ -5,17 +5,22 @@ export default {
     extend: {
       colors: {
         portfolio: {
-          bg: "#060913",
-          surface: "#0A1020",
-          primary: "#22d3ee",
-          secondary: "#60a5fa",
-          accent: "#818cf8",
-          text: "#f8fafc",
-          muted: "#94a3b8",
+          bg: "var(--color-bg)",
+          surface: "var(--color-surface)",
+          elevated: "var(--color-surface-elevated)",
+          primary: "var(--color-accent)",
+          secondary: "var(--color-accent-secondary)",
+          text: "var(--color-text)",
+          muted: "var(--color-text-muted)",
+          border: "var(--color-border)",
         },
       },
       fontFamily: {
-        sans: ["Poppins", "ui-sans-serif", "system-ui"],
+        sans: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["IBM Plex Mono", "ui-monospace", "SFMono-Regular", "monospace"],
+      },
+      maxWidth: {
+        content: "80rem",
       },
       spacing: {
         18: "4.5rem",

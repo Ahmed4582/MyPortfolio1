@@ -37,3 +37,5 @@ tasks.md
 .env.local
 .env.*
 !.env.example
+playwright-report/
+test-results/

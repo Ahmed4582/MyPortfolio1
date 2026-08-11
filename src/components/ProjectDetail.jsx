@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router";
 import {
   ArrowLeft, ExternalLink, Github, Code2, Star,
   ChevronRight, Layers, Layout, Globe, Package, Cpu, Code,
@@ -241,9 +241,11 @@ const ProjectDetails = () => {
                 <img
                   src={project.Img}
                   alt={project.Title}
+                  width="1600"
+                  height="900"
                   className="w-full  object-cover transform transition-transform duration-700 will-change-transform group-hover:scale-105"
                   loading="eager"
-                  fetchPriority="high"
+                  fetchpriority="high"
                   decoding="async"
                 />
                 <div className="absolute inset-0 border-2 border-white/0 group-hover:border-white/10 transition-colors duration-300 rounded-2xl" />

@@ -1,214 +1,142 @@
-import { useState, useEffect, useCallback, memo } from "react";
+import { memo } from "react";
 import PropTypes from "prop-types";
-import { ExternalLink, Mail, Github } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import { Linkedin } from "lucide-react";
-import { Telegram, WhatsApp } from "@mui/icons-material";
+import { ArrowDown, ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
+import HeroVisual from "../components/hero/HeroVisual";
 
-const TYPING_SPEED   = 90;
-const ERASING_SPEED  = 45;
-const PAUSE_DURATION = 2200;
-const WORDS          = ["Frontend Developer", "React Specialist", "Next.js Engineer"];
-const TECH_STACK     = ["React", "Next.js", "TypeScript", "Tailwind CSS"];
+const RESUME_URL = "https://drive.google.com/file/d/10RVNng_lPuV5UnaWvZ-hMb5BPCkWQrd3/view?usp=sharing";
 
 const SOCIAL_LINKS = [
-  { icon: Github,    link: "https://github.com/Ahmed4582",                               label: "GitHub" },
-  { icon: Linkedin,  link: "https://www.linkedin.com/in/ahmed-naser-95562140b",           label: "LinkedIn" },
-  { icon: Telegram,  link: "https://t.me/Ahmedx_N",                                     label: "Telegram" },
-  { icon: WhatsApp,  link: "https://wa.me/+20114239918",                                  label: "WhatsApp" },
+  { icon: Github, href: "https://github.com/Ahmed4582", label: "GitHub" },
+  { icon: Linkedin, href: "https://www.linkedin.com/in/ahmed-naser-95562140b", label: "LinkedIn" },
+  { icon: Mail, href: "mailto:an2900234@gmail.com", label: "Email" },
 ];
 
-/* ── Sub-components ── */
+const TECH_STACK = ["React", "Next.js", "TypeScript"];
 
-const SocialLink = memo(({ icon: Icon, link, label }) => (
+const SocialLink = ({ icon: Icon, href, label }) => (
   <a
-    href={link}
-    target="_blank"
-    rel="noopener noreferrer"
+    href={href}
+    target={href.startsWith("http") ? "_blank" : undefined}
+    rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
     aria-label={label}
-    className="group flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-400 transition-all duration-200 hover:border-cyan-500/40 hover:bg-cyan-500/10 hover:text-cyan-400"
+    className="group inline-flex items-center gap-2 py-2 text-sm font-medium text-portfolio-muted transition-colors duration-200 hover:text-portfolio-text"
   >
-    <Icon className="h-4 w-4" />
+    <Icon className="h-4 w-4 text-portfolio-primary transition-colors" aria-hidden="true" />
+    <span>{label}</span>
   </a>
-));
-SocialLink.displayName = "SocialLink";
-SocialLink.propTypes = { icon: PropTypes.elementType.isRequired, link: PropTypes.string.isRequired, label: PropTypes.string.isRequired };
+);
 
-/* ── Main component ── */
+SocialLink.propTypes = {
+  icon: PropTypes.elementType.isRequired,
+  href: PropTypes.string.isRequired,
+  label: PropTypes.string.isRequired,
+};
 
-const Home = () => {
-  const [text,       setText]       = useState("");
-  const [isTyping,   setIsTyping]   = useState(true);
-  const [wordIndex,  setWordIndex]  = useState(0);
-  const [charIndex,  setCharIndex]  = useState(0);
-  const [isLoaded,   setIsLoaded]   = useState(false);
+const Home = ({ entranceReady = true }) => {
   const shouldReduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    AOS.init({ once: true, offset: 10, duration: shouldReduceMotion ? 0 : 700 });
-    setIsLoaded(true);
-    if (shouldReduceMotion) setText(WORDS[0]);
-    return () => setIsLoaded(false);
-  }, [shouldReduceMotion]);
-
-  const handleTyping = useCallback(() => {
-    if (isTyping) {
-      if (charIndex < WORDS[wordIndex].length) {
-        setText((p) => p + WORDS[wordIndex][charIndex]);
-        setCharIndex((p) => p + 1);
-      } else {
-        setTimeout(() => setIsTyping(false), PAUSE_DURATION);
-      }
-    } else {
-      if (charIndex > 0) {
-        setText((p) => p.slice(0, -1));
-        setCharIndex((p) => p - 1);
-      } else {
-        setWordIndex((p) => (p + 1) % WORDS.length);
-        setIsTyping(true);
-      }
-    }
-  }, [charIndex, isTyping, wordIndex]);
-
-  useEffect(() => {
-    if (shouldReduceMotion) return undefined;
-    const id = setTimeout(handleTyping, isTyping ? TYPING_SPEED : ERASING_SPEED);
-    return () => clearTimeout(id);
-  }, [handleTyping, isTyping, shouldReduceMotion]);
+  const motionProps = (delay = 0) => ({
+    initial: shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 },
+    animate: entranceReady ? { opacity: 1, y: 0 } : { opacity: 0, y: shouldReduceMotion ? 0 : 18 },
+    transition: { duration: shouldReduceMotion ? 0.01 : 0.55, delay: shouldReduceMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] },
+  });
 
   return (
-    <section
-      id="Home"
-      className={`relative min-h-screen bg-[#060913] px-[5%] lg:px-[10%] transition-opacity duration-700 ${isLoaded ? "opacity-100" : "opacity-0"}`}
-    >
-      <div className="mx-auto flex min-h-screen flex-col items-center justify-center lg:flex-row lg:justify-between gap-12 pt-16">
-
-        {/* ── LEFT ── */}
-        <div className="w-full space-y-7 lg:w-[55%]" data-aos="fade-right" data-aos-delay="100">
-
-          {/* Status badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-sm text-cyan-400">
-            <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
-            Available for work
-          </div>
-
-          {/* Name */}
-          <div className="space-y-1">
-            <p className="text-base font-medium text-slate-400 tracking-wide">Hi, I&apos;m</p>
-            <h1 className="text-5xl font-extrabold leading-tight text-white sm:text-6xl lg:text-7xl">
-              Ahmed{" "}
-              <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-                Naser
+    <LazyMotion features={domAnimation}>
+      <section
+        id="Home"
+        className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-transparent pt-20"
+      >
+        <div className="site-container grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.18fr)_minmax(300px,0.62fr)] lg:gap-20 lg:py-24">
+          <div className="min-w-0">
+            <m.div {...motionProps(0.05)} className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] text-portfolio-muted sm:text-xs">
+              <span className="inline-flex items-center gap-2 text-portfolio-primary">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-portfolio-primary opacity-40 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-portfolio-primary" />
+                </span>
+                Available for work
               </span>
+              <span className="h-px w-5 bg-portfolio-border" aria-hidden="true" />
+              <span>Based in Egypt</span>
+            </m.div>
+
+            <m.p {...motionProps(0.1)} className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.22em] text-portfolio-muted sm:text-sm">
+              Ahmed Naser
+            </m.p>
+
+            <h1 className="max-w-4xl text-[clamp(3.35rem,11vw,8.6rem)] font-extrabold uppercase leading-[0.82] tracking-[-0.07em] text-portfolio-text">
+              <m.span {...motionProps(0.16)} className="block">Frontend</m.span>
+              <m.span {...motionProps(0.21)} className="block text-portfolio-primary">Developer<span className="text-portfolio-secondary">.</span></m.span>
             </h1>
+
+            <m.p {...motionProps(0.27)} className="mt-8 max-w-2xl text-base leading-8 text-portfolio-muted sm:text-lg sm:leading-9">
+              I build modern, responsive, scalable, and high-performance web experiences with careful engineering and a sharp eye for interface detail.
+            </m.p>
+
+            <m.ul {...motionProps(0.32)} className="mt-7 flex flex-wrap gap-x-5 gap-y-2" aria-label="Core technologies">
+              {TECH_STACK.map((tech, index) => (
+                <li key={tech} className="flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-portfolio-text sm:text-sm">
+                  <span className={index === 1 ? "text-portfolio-secondary" : "text-portfolio-primary"} aria-hidden="true">0{index + 1}</span>
+                  {tech}
+                </li>
+              ))}
+            </m.ul>
+
+            <m.div {...motionProps(0.37)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href="#Portofolio" className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-md bg-portfolio-primary px-6 py-3 text-sm font-bold text-[#0d1117] transition duration-200 hover:-translate-y-0.5 hover:bg-[#a5d5ce] active:translate-y-0 sm:w-auto">
+                Explore My Work
+                <ArrowRight className="interactive-arrow h-4 w-4" aria-hidden="true" />
+              </a>
+              <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-md border border-portfolio-border bg-white/[0.025] px-6 py-3 text-sm font-semibold text-portfolio-text transition duration-200 hover:-translate-y-0.5 hover:border-[rgba(143,199,190,0.36)] hover:bg-portfolio-primary/10 active:translate-y-0 sm:w-auto">
+                Download Resume
+                <Download className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
+              </a>
+            </m.div>
+
+            <m.div {...motionProps(0.41)} className="mt-8 flex flex-wrap gap-x-6 gap-y-1 border-t border-portfolio-border pt-5">
+              {SOCIAL_LINKS.map((link) => <SocialLink key={link.label} {...link} />)}
+            </m.div>
           </div>
 
-          {/* Typing effect */}
-          <div className="flex h-8 items-center gap-1" data-aos="fade-up" data-aos-delay="300">
-            <span className="text-xl font-light text-slate-300 sm:text-2xl">{text}</span>
-            {!shouldReduceMotion && (
-              <span className="ml-0.5 inline-block h-6 w-[2px] bg-gradient-to-b from-cyan-400 to-blue-500 animate-blink rounded-full" />
-            )}
-          </div>
-
-          {/* Description */}
-          <p className="max-w-lg text-base leading-relaxed text-slate-400" data-aos="fade-up" data-aos-delay="400">
-            Building fast, accessible, and visually polished web experiences. I
-            combine clean code with thoughtful UX to deliver interfaces that work
-            great on every device.
-          </p>
-
-          {/* Tech chips */}
-          <div className="flex flex-wrap gap-2" data-aos="fade-up" data-aos-delay="500">
-            {TECH_STACK.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-slate-300 backdrop-blur-sm"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          {/* CTA buttons */}
-          <div className="flex flex-wrap gap-3" data-aos="fade-up" data-aos-delay="600">
-            <a
-              href="#Portofolio"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition-all duration-200 hover:opacity-90 hover:shadow-cyan-500/30"
-            >
-              View Projects
-              <ExternalLink className="h-4 w-4" />
-            </a>
-            <a
-              href="#Contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/5 px-6 py-3 text-sm font-semibold text-cyan-400 transition-all duration-200 hover:bg-cyan-500/15"
-            >
-              Contact Me
-              <Mail className="h-4 w-4" />
-            </a>
-          </div>
-
-          {/* Social links */}
-          <div className="flex gap-3" data-aos="fade-up" data-aos-delay="700">
-            {SOCIAL_LINKS.map((s) => (
-              <SocialLink key={s.label} {...s} />
-            ))}
-          </div>
-        </div>
-
-        {/* ── RIGHT — Photo ── */}
-        <div
-          className="relative flex w-full items-center justify-center lg:w-[40%]"
-          data-aos="fade-left"
-          data-aos-delay="200"
-        >
-          {/* Glow behind photo */}
-          <div className="absolute inset-0 mx-auto h-[360px] w-[300px] rounded-3xl bg-gradient-to-br from-cyan-500/15 to-blue-600/15 blur-3xl" />
-
-          {/* Photo card */}
-          <div className="relative animate-glow overflow-hidden rounded-3xl border border-cyan-500/20 shadow-[0_0_60px_rgba(34,211,238,0.1)]">
-            <img
-              src="/Photo.jpg"
-              alt="Ahmed Naser Metwally"
-              className="h-[400px] w-[300px] object-cover object-top sm:h-[440px] sm:w-[330px]"
-            />
-            {/* Bottom gradient fade */}
-            <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#060913]/80 to-transparent" />
-
-            {/* Name tag bottom */}
-            <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-cyan-400">Frontend Dev</p>
-                <p className="text-sm font-bold text-white">Ahmed Naser</p>
+          <m.div {...motionProps(0.46)} className="relative mx-auto w-full max-w-[27rem] lg:mx-0 lg:justify-self-end">
+            <HeroVisual enabled={entranceReady} />
+            <div className="absolute -inset-5 z-[1] border border-portfolio-border opacity-60" aria-hidden="true" />
+            <div className="absolute -right-5 -top-5 z-[2] h-24 w-24 border-r border-t border-portfolio-primary/40" aria-hidden="true" />
+            <div className="relative z-10 aspect-[4/5] overflow-hidden bg-portfolio-surface">
+              <img
+                src="/Photo-hero.webp"
+                alt="Ahmed Naser Metwally"
+                width="900"
+                height="900"
+                fetchpriority="high"
+                loading="eager"
+                className="h-full w-full object-cover object-[51%_center] saturate-[0.94] contrast-[1.025]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1117]/60 via-transparent to-transparent" aria-hidden="true" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+                <div>
+                  <p className="font-mono text-[0.65rem] uppercase tracking-[0.2em] text-portfolio-primary">Specializing in</p>
+                  <p className="mt-1 text-sm font-semibold text-portfolio-text">Interfaces that perform.</p>
+                </div>
+                <span className="font-mono text-xs text-portfolio-muted" aria-hidden="true">01 / 01</span>
               </div>
-              <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-1 text-xs font-medium text-emerald-400 border border-emerald-500/30">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Open
-              </span>
             </div>
-          </div>
-
-          {/* Floating badge — top right */}
-          <div className="absolute -right-2 top-8 rounded-xl border border-cyan-500/30 bg-[#0A1020]/90 px-3 py-2 text-xs font-mono text-cyan-300 backdrop-blur-md sm:-right-6">
-            ⚛ React & Next.js
-          </div>
-
-          {/* Floating badge — bottom left */}
-          <div className="absolute -left-2 bottom-16 rounded-xl border border-blue-500/30 bg-[#0A1020]/90 px-3 py-2 text-xs font-mono text-blue-300 backdrop-blur-md sm:-left-6">
-            16+ Projects
-          </div>
+          </m.div>
         </div>
-      </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 lg:flex">
-        <span className="text-xs text-slate-500">Scroll</span>
-        <div className="h-8 w-px bg-gradient-to-b from-slate-500/50 to-transparent" />
-      </div>
-    </section>
+        <a href="#Portofolio" aria-label="Scroll to Selected Work" className="group absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-portfolio-muted transition-colors hover:text-portfolio-text xl:flex">
+          Scroll
+          <ArrowDown className="h-3.5 w-3.5 animate-bounce motion-reduce:animate-none" aria-hidden="true" />
+        </a>
+      </section>
+    </LazyMotion>
   );
+};
+
+Home.propTypes = {
+  entranceReady: PropTypes.bool,
 };
 
 export default memo(Home);
