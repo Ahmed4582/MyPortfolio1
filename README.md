@@ -1,161 +1,46 @@
-# Ahmed Naser — React & Next.js Frontend Developer
+# Ahmed Naser — Frontend Engineer
 
-This repository contains the personal portfolio of Ahmed Naser, a React & Next.js Frontend Developer based in Sharkia, Egypt. It showcases his frontend skills, practical commercial experience, and selected work across responsive web applications, dashboards, e-commerce platforms, booking systems, and SaaS products.
+Source of my portfolio: **[my-portfolio1-jade.vercel.app](https://my-portfolio1-jade.vercel.app)**
 
-Ahmed builds modern user interfaces with React.js, Next.js, JavaScript, TypeScript, and related frontend technologies.
+The site is meant to show how I make frontend decisions, not just what I've shipped. Every claim it makes about engineering is checked by this repo's build or tests.
 
-## Live Demo
+## What's inside
 
-View the portfolio at [my-portfolio1-jade.vercel.app](https://my-portfolio1-jade.vercel.app).
+| Area | Decision |
+| --- | --- |
+| **Generative identity** | The hero is a dependency-free Canvas 2D particle system. It drifts through a flow field, then assembles into the `AN` monogram. It reads its colours from the design tokens, pauses when off-screen, and falls back to a static frame under `prefers-reduced-motion`. It replaced a WebGL stack that cost about 230 KB gzip. |
+| **Performance budget** | `build/site-plugin.ts` measures initial JavaScript (gzip) and **fails the build** if it goes over budget. The numbers are published to `build-stats.json` and rendered live in the *Measured* section. |
+| **Prerendering** | Each case study gets its own static HTML with correct title, description, canonical and Open Graph tags, so link previews on LinkedIn and Slack work without running JavaScript. |
+| **Platform first** | The project details, command palette and mobile menu are native `<dialog>` modals. Focus containment, Escape and inert backgrounds come from the browser. Decision records use exclusive `<details name>`. |
+| **URL as state** | Archive filters and open projects live in the query string (`/?filter=multilingual`, `/?project=caarbon`), so every view is a link. |
+| **Accessibility** | Keyboard-complete command palette (⌘K / Ctrl K / `/`) using the combobox pattern, WAI-ARIA tabs with roving tabindex, skip link, reduced-motion paths, and focus restoration. All of it is covered by Playwright. |
+| **Type safety** | Strict TypeScript across content, components, the build plugin and the tests. |
 
-## Main Features
+## AI-augmented workflow
 
-- Responsive, mobile-friendly design
-- Modern single-page portfolio interface
-- Projects, skills, experience, and certificates sections
-- Smooth section navigation
-- Detailed project views
-- Contact form and social links
-- Reusable React components
+This repo was built spec-first with AI agents (Spec Kit + Claude Code). The workflow is spec → plan → tasks → agent implementation → review and verification gates. I own the architecture, the design system and the final review. The CI gates are typecheck, lint, the budgeted build, a production dependency audit and the end-to-end suite.
 
-## Technology Stack
+## Stack
 
-### Core Technologies
+React 18 · TypeScript · Vite 5 · Tailwind CSS 3 · Framer Motion (LazyMotion, strict) · React Router 7 · Playwright · GitHub Actions · Vercel
 
-- HTML5
-- CSS3
-- JavaScript
-- TypeScript
-
-### Frameworks and Libraries
-
-- React.js
-- Next.js
-- Redux Toolkit
-- React Query
-
-### Styling
-
-- Tailwind CSS
-- Sass
-- Bootstrap
-
-### Services and APIs
-
-- REST APIs
-- Firebase
-- Supabase
-
-### Tools
-
-- Git
-- GitHub
-- Figma
-- Vercel
-
-The portfolio application itself is built with React, Vite, Tailwind CSS, React Router, and supporting UI and animation libraries.
-
-## Featured Projects
-
-### Meiskan
-
-A construction marketplace platform connecting project owners with contractors through project posting, bidding, matching, communication, and project-tracking workflows.
-
-**Technologies:** Next.js, React, REST APIs
-
-### POS Dashboard
-
-A multilingual sales and order management dashboard for managing orders, rentals, categories, discounts, packages, and business statistics. It supports Arabic, English, and Turkish interfaces with RTL and LTR layouts.
-
-**Technologies:** Next.js, React, TypeScript, Tailwind CSS, React Query, Recharts, Radix UI
-
-### SeenSoal
-
-A marketing automation SaaS interface for campaign management, bulk messaging, customer interaction, chatbot workflows, and customer-support operations.
-
-**Technologies:** Next.js, React, REST APIs
-
-### Muro Perfume
-
-A responsive luxury perfume e-commerce website focused on product browsing, visual presentation, brand identity, and a smooth shopping experience.
-
-**Technologies:** Next.js, React, Tailwind CSS
-
-## Installation
-
-This project uses npm. Clone the repository and install its dependencies:
+## Run it
 
 ```bash
-git clone https://github.com/Ahmed4582/MyPortfolio1.git
-cd MyPortfolio1
-npm install
+npm ci
+npm run dev          # local development
+npm run check        # typecheck + lint + budgeted production build
+npm run test:e2e     # Playwright against the production build
 ```
 
-## Running the Project Locally
+The contact form uses EmailJS. Copy `.env.example` to `.env` and fill it in to enable sending. Without it, the form degrades to a direct email link.
 
-Start the Vite development server:
+## Structure
 
-```bash
-npm run dev
 ```
-
-Open the local URL displayed in the terminal.
-
-## Production Build
-
-Create an optimized production build:
-
-```bash
-npm run build
+src/content/     typed copy and data: projects, case studies, decisions, workflow
+src/components/  one folder per section + ui/ primitives
+src/pages/       Home, CaseStudy, NotFound
+build/           Vite plugin: budget, prerender, sitemap, 404, build stats
+tests/e2e/       Playwright specs (desktop + mobile)
 ```
-
-The generated files are written to `dist/`.
-
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
-## Project Structure
-
-```text
-MyPortfolio1/
-├── public/
-│   ├── data/
-│   └── images/
-├── src/
-│   ├── Pages/
-│   ├── assets/
-│   ├── components/
-│   │   ├── layout/
-│   │   ├── portfolio/
-│   │   └── ui/
-│   ├── hooks/
-│   ├── lib/
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── index.html
-├── package.json
-├── tailwind.config.js
-├── vercel.json
-└── vite.config.js
-```
-
-Portfolio project, skill, and certificate content is stored in `public/data/`. Application pages and reusable interface elements are organized under `src/`.
-
-## Deployment
-
-The portfolio is deployed on Vercel at [my-portfolio1-jade.vercel.app](https://my-portfolio1-jade.vercel.app). The repository's `vercel.json` runs `npm run build`, serves the generated `dist/` directory, and rewrites application routes to `index.html` for client-side routing.
-
-## Contact
-
-**Ahmed Naser**
-
-React & Next.js Frontend Developer, based in Sharkia, Egypt.
-
-- Email: [ahmed269117@gmail.com](mailto:ahmed269117@gmail.com)
-- Portfolio: [my-portfolio1-jade.vercel.app](https://my-portfolio1-jade.vercel.app)
-- GitHub: [github.com/Ahmed4582](https://github.com/Ahmed4582)
-- LinkedIn: [linkedin.com/in/ahmed-naser-95562140b](https://www.linkedin.com/in/ahmed-naser-95562140b)
