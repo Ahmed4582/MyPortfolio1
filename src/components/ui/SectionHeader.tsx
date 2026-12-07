@@ -1,5 +1,7 @@
 import { m } from "framer-motion";
 import type { ReactNode } from "react";
+import type { L } from "../../i18n/locale";
+import { useLocale } from "../../i18n/context";
 import { useReveal } from "../../lib/motion";
 
 interface SectionHeaderProps {
@@ -9,6 +11,18 @@ interface SectionHeaderProps {
   lede?: ReactNode;
   id: string;
 }
+
+/** Renders `[before, accent, after]` copy with the serif accent in the middle — in either language. */
+export const AccentTitle = ({ parts, accentClassName = "text-muted" }: { parts: L[]; accentClassName?: string }) => {
+  const { t } = useLocale();
+  const [before, accent, after] = parts;
+  return (
+    <>
+      {before && t(before)} {accent && <span className={`accent-serif ${accentClassName}`}>{t(accent)}</span>}
+      {after && <> {t(after)}</>}
+    </>
+  );
+};
 
 export const SectionHeader = ({ index, label, title, lede, id }: SectionHeaderProps) => {
   const reveal = useReveal();

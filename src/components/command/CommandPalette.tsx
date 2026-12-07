@@ -1,10 +1,13 @@
-import { ArrowRight, AtSign, BookOpen, Copy, FileText, Github, Hash, Layers, Linkedin, Search } from "lucide-react";
+import { ArrowRight, AtSign, BookOpen, Code2, Copy, FileText, Github, Hash, Languages, Layers, Linkedin, Search } from "lucide-react";
 import { useMemo, useState, type ComponentType, type KeyboardEvent } from "react";
 import { useNavigate } from "react-router";
 import { archiveProjects, featuredProjects } from "../../content/projects";
-import { profile, sections } from "../../content/site";
+import { profile, REPO_URL, sections } from "../../content/site";
+import { ui } from "../../content/ui";
+import { useLocale } from "../../i18n/context";
+import { useSectionNav } from "../../i18n/useSectionNav";
 import { cn } from "../../lib/cn";
-import { scrollToId } from "../../lib/scroll";
+import { useAlternateHref } from "../../i18n/useAlternateHref";
 import { Dialog } from "../ui/Dialog";
 import { Kbd } from "../ui/Kbd";
 
@@ -42,52 +45,51 @@ const scoreKeywords = (query: string, keywords: string) =>
 
 export const CommandPalette = ({ open, onClose }: { open: boolean; onClose: () => void }) => {
   const navigate = useNavigate();
+  const { t, to } = useLocale();
+  const { go: goToSection } = useSectionNav();
+  const alternate = useAlternateHref();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
 
   const commands = useMemo<Command[]>(() => {
-    const goToSection = (id: string) => {
-      if (window.location.pathname === "/") {
-        scrollToId(id);
-        history.replaceState(null, "", `/#${id}`);
-      } else navigate(`/#${id}`);
-    };
     const external = (href: string) => window.open(href, "_blank", "noopener,noreferrer");
     return [
       ...sections.map((section) => ({
         id: `section-${section.id}`,
         group: "Navigate" as const,
-        label: section.label,
+        label: t(section.label),
         hint: section.index,
-        keywords: `go section ${section.id}`,
+        keywords: `go section ${section.id} ${section.label.en}`,
         icon: Hash,
         run: () => goToSection(section.id),
       })),
       ...featuredProjects.map((project) => ({
         id: `case-${project.slug}`,
         group: "Case studies" as const,
-        label: project.title,
-        hint: project.category,
-        keywords: `case study ${project.stack.join(" ")} ${project.category}`,
+        label: t(project.title),
+        hint: t(project.category),
+        keywords: `case study ${project.stack.join(" ")} ${project.category.en} ${project.title.en}`,
         icon: BookOpen,
-        run: () => navigate(`/work/${project.caseStudy}`),
+        run: () => navigate(to(`/work/${project.caseStudy}`)),
       })),
       ...archiveProjects.map((project) => ({
         id: `project-${project.slug}`,
         group: "Projects" as const,
-        label: project.title,
-        hint: project.category,
-        keywords: `${project.stack.join(" ")} ${project.category} ${project.domain} ${project.multilingual ? "rtl arabic multilingual" : ""}`,
+        label: t(project.title),
+        hint: t(project.category),
+        keywords: `${project.stack.join(" ")} ${project.category.en} ${project.title.en} ${project.domain} ${project.multilingual ? "rtl arabic multilingual" : ""}`,
         icon: Layers,
-        run: () => navigate(`/?project=${project.slug}`),
+        run: () => navigate(to(`/?project=${project.slug}`)),
       })),
-      { id: "copy-email", group: "Actions", label: "Copy email address", hint: profile.email, keywords: "contact mail", icon: Copy, run: () => void navigator.clipboard?.writeText(profile.email) },
-      { id: "email", group: "Actions", label: "Write an email", keywords: "contact mail hire", icon: AtSign, run: () => { window.location.href = `mailto:${profile.email}`; } },
-      { id: "resume", group: "Actions", label: "Open resume", keywords: "cv pdf", icon: FileText, run: () => external(profile.resumeUrl) },
-      { id: "github", group: "Actions", label: "GitHub profile", keywords: "code source", icon: Github, run: () => external(profile.github) },
-      { id: "linkedin", group: "Actions", label: "LinkedIn profile", keywords: "social", icon: Linkedin, run: () => external(profile.linkedin) },
+      { id: "lang", group: "Actions", label: t(ui.palette.switchLang), keywords: "language arabic english عربي rtl", icon: Languages, run: () => navigate(alternate.href) },
+      { id: "copy-email", group: "Actions", label: t(ui.palette.copyEmail), hint: profile.email, keywords: "contact mail", icon: Copy, run: () => void navigator.clipboard?.writeText(profile.email) },
+      { id: "email", group: "Actions", label: t(ui.palette.writeEmail), keywords: "contact mail hire", icon: AtSign, run: () => { window.location.href = `mailto:${profile.email}`; } },
+      { id: "resume", group: "Actions", label: t(ui.palette.openResume), keywords: "cv pdf resume", icon: FileText, run: () => external(profile.resumeUrl) },
+      { id: "source", group: "Actions", label: t(ui.palette.source), keywords: "code source repo github", icon: Code2, run: () => external(REPO_URL) },
+      { id: "github", group: "Actions", label: t(ui.palette.github), keywords: "code profile", icon: Github, run: () => external(profile.github) },
+      { id: "linkedin", group: "Actions", label: t(ui.palette.linkedin), keywords: "social", icon: Linkedin, run: () => external(profile.linkedin) },
     ];
-  }, [navigate]);
+  }, [navigate, t, to, goToSection, alternate.href]);
 
   const normalized = query.trim().toLowerCase();
   const results = useMemo(
@@ -128,7 +130,7 @@ export const CommandPalette = ({ open, onClose }: { open: boolean; onClose: () =
   return (
     <Dialog open={open} onClose={onClose} labelledBy="command-title" layoutClassName="items-start justify-center px-4 pt-[12vh]" testId="command-palette">
       <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-[0_40px_120px_-20px_rgba(0,0,0,0.9)]">
-        <h2 id="command-title" className="sr-only">Command palette</h2>
+        <h2 id="command-title" className="sr-only">{t(ui.palette.title)}</h2>
         <div className="flex items-center gap-3 border-b border-line px-5">
           <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
           <input
@@ -138,8 +140,8 @@ export const CommandPalette = ({ open, onClose }: { open: boolean; onClose: () =
             aria-controls="command-results"
             aria-activedescendant={results[current] ? `cmd-${results[current].id}` : undefined}
             aria-autocomplete="list"
-            aria-label="Search sections, projects and actions"
-            placeholder="Search projects, stack, sections…"
+            aria-label={t(ui.palette.input)}
+            placeholder={t(ui.palette.placeholder)}
             value={query}
             onChange={(event) => { setQuery(event.target.value); setActiveIndex(0); }}
             onKeyDown={onKeyDown}
@@ -147,15 +149,15 @@ export const CommandPalette = ({ open, onClose }: { open: boolean; onClose: () =
           />
           <Kbd>Esc</Kbd>
         </div>
-        <ul id="command-results" role="listbox" aria-label="Results" className="max-h-[52vh] overflow-y-auto p-2">
-          {results.length === 0 && <li className="px-3 py-10 text-center text-sm text-muted">No matches for “{query}”.</li>}
+        <ul id="command-results" role="listbox" aria-label={t(ui.palette.results)} className="max-h-[52vh] overflow-y-auto p-2">
+          {results.length === 0 && <li className="px-3 py-10 text-center text-sm text-muted">{t(ui.palette.none)} “{query}”.</li>}
           {results.map((command, index) => {
             const header = command.group !== lastGroup && !normalized ? command.group : null;
             lastGroup = command.group;
             const Icon = command.icon;
             return (
               <li key={command.id} role="presentation">
-                {header && <p className="eyebrow px-3 pb-2 pt-4" aria-hidden="true">{header}</p>}
+                {header && <p className="eyebrow px-3 pb-2 pt-4" aria-hidden="true">{t(ui.palette.groups[header])}</p>}
                 <div
                   id={`cmd-${command.id}`}
                   role="option"
@@ -167,16 +169,16 @@ export const CommandPalette = ({ open, onClose }: { open: boolean; onClose: () =
                   <Icon className={cn("h-4 w-4 shrink-0", index === current ? "text-signal" : "")} />
                   <span className="flex-1 truncate font-medium">{command.label}</span>
                   {command.hint && <span className="hidden truncate font-mono text-[0.6875rem] text-muted sm:block">{command.hint}</span>}
-                  {index === current && <ArrowRight className="h-3.5 w-3.5 text-signal" aria-hidden="true" />}
+                  {index === current && <ArrowRight className="h-3.5 w-3.5 text-signal rtl:-scale-x-100" aria-hidden="true" />}
                 </div>
               </li>
             );
           })}
         </ul>
         <div className="flex items-center gap-4 border-t border-line px-5 py-3 font-mono text-[0.6875rem] text-muted">
-          <span className="flex items-center gap-1.5"><Kbd>↑</Kbd><Kbd>↓</Kbd> move</span>
-          <span className="flex items-center gap-1.5"><Kbd>↵</Kbd> open</span>
-          <span className="ml-auto">{results.length} results</span>
+          <span className="flex items-center gap-1.5"><Kbd>↑</Kbd><Kbd>↓</Kbd> {t(ui.palette.move)}</span>
+          <span className="flex items-center gap-1.5"><Kbd>↵</Kbd> {t(ui.palette.open)}</span>
+          <span className="ms-auto">{results.length} {t(ui.palette.count)}</span>
         </div>
       </div>
     </Dialog>

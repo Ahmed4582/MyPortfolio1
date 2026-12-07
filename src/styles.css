@@ -60,6 +60,13 @@
     border-radius: 2px;
   }
 
+  /* Arabic: its own typeface, no tracking (letter-spacing breaks cursive joins). */
+  :lang(ar) body,
+  body:lang(ar) {
+    font-family: "IBM Plex Sans Arabic", "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: normal;
+  }
+
   ::selection {
     background: var(--signal);
     color: var(--ink);
@@ -102,6 +109,30 @@
     font-style: italic;
     font-weight: 400;
     letter-spacing: -0.02em;
+  }
+
+  :lang(ar) .eyebrow {
+    font-family: "IBM Plex Sans Arabic", "IBM Plex Mono", ui-sans-serif, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+
+  :lang(ar) .display {
+    letter-spacing: 0;
+    line-height: 1.12;
+  }
+
+  :lang(ar) .accent-serif {
+    font-family: "Amiri", "Instrument Serif", ui-serif, serif;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  /* Latin runs inside Arabic copy keep their own face. */
+  :lang(ar) [lang="en"],
+  :lang(ar) bdi.latin {
+    font-family: "Manrope Variable", ui-sans-serif, sans-serif;
   }
 
   .btn {
@@ -189,6 +220,17 @@ dialog.ui-dialog[open]::backdrop {
     transform: translateX(-50%);
   }
 }
+
+[dir="rtl"] .marquee {
+  animation-name: marquee-rtl;
+}
+
+@keyframes marquee-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   *,

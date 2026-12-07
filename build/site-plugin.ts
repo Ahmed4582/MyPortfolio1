@@ -5,7 +5,9 @@ import type { OutputBundle, OutputChunk } from "rollup";
 import type { Plugin, ResolvedConfig } from "vite";
 import { caseStudies } from "../src/content/caseStudies";
 import { getProject } from "../src/content/projects";
-import { SITE_URL } from "../src/content/site";
+import { meta as siteMeta, SITE_URL } from "../src/content/site";
+import { ui } from "../src/content/ui";
+import { localeMeta, localizePath, locales, type Locale } from "../src/i18n/locale";
 import type { BuildStats } from "../src/lib/buildStats";
 
 interface Options {
@@ -25,8 +27,25 @@ const setTag = (html: string, attribute: string, value: string) => {
   return html.replace(pattern, `$1${escapeHtml(value)}$2`);
 };
 
-const withPageMeta = (html: string, meta: { title: string; description: string; url: string; image: string; robots?: string }) => {
+interface PageMeta {
+  title: string;
+  description: string;
+  url: string;
+  image: string;
+  robots?: string;
+  locale?: Locale;
+  /** Unlocalized route; when set, hreflang alternates for every locale are injected. */
+  route?: string;
+}
+
+const ogLocale: Record<Locale, string> = { en: "en_GB", ar: "ar_EG" };
+const absolute = (locale: Locale, route: string) => `${SITE_URL}${localizePath(locale, route)}`;
+
+const withPageMeta = (html: string, meta: PageMeta) => {
+  const locale = meta.locale ?? "en";
   let output = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(meta.title)}</title>`);
+  output = output.replace(/<html lang="[^"]*" dir="[^"]*">/, `<html lang="${locale}" dir="${localeMeta[locale].dir}">`);
+  output = setTag(output, 'property="og:locale"', ogLocale[locale]);
   output = setTag(output, 'name="description"', meta.description);
   output = setTag(output, 'property="og:title"', meta.title);
   output = setTag(output, 'property="og:description"', meta.description);
@@ -36,7 +55,16 @@ const withPageMeta = (html: string, meta: { title: string; description: string; 
   output = setTag(output, 'name="twitter:description"', meta.description);
   output = setTag(output, 'name="twitter:image"', meta.image);
   if (meta.robots) output = setTag(output, 'name="robots"', meta.robots);
-  return output.replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${meta.url}$2`);
+  output = output.replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/, `$1${meta.url}$2`);
+  if (meta.route !== undefined) {
+    const route = meta.route;
+    const alternates = [
+      ...locales.map((code) => `<link rel="alternate" hreflang="${code}" href="${absolute(code, route)}" />`),
+      `<link rel="alternate" hreflang="x-default" href="${absolute("en", route)}" />`,
+    ].join("\n    ");
+    output = output.replace("</head>", `    ${alternates}\n  </head>`);
+  }
+  return output;
 };
 
 /** Static JS needed for the entry: the entry chunk plus everything it imports statically. */
@@ -68,7 +96,8 @@ const countTests = (root: string) => {
 /**
  * Production-only build step:
  * 1. Enforces a JavaScript performance budget (fails the build when exceeded).
- * 2. Prerenders route-specific HTML for every case study, so crawlers and link previews get real metadata.
+ * 2. Prerenders route-specific HTML for every page in every locale (lang/dir, meta, hreflang),
+ *    so crawlers and link previews get real metadata in English and Arabic.
  * 3. Emits 404.html, sitemap.xml and build-stats.json (the numbers shown in the "Measured" section).
  */
 export const sitePlugin = ({ budgetKb }: Options): Plugin => {
@@ -124,21 +153,46 @@ export const sitePlugin = ({ budgetKb }: Options): Plugin => {
       if (!stats) return;
       const outDir = path.resolve(config.root, config.build.outDir);
       const template = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
-      const routes = ["/"];
+      const routes: string[] = [];
+      const write = (route: string, html: string) => {
+        const dir = path.join(outDir, route);
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, "index.html"), html);
+        routes.push(route);
+      };
+
+      // Home in every locale: "/" (English, rewritten in place with hreflang) and "/ar".
+      for (const locale of locales) {
+        write(
+          localizePath(locale, "/"),
+          withPageMeta(template, {
+            title: siteMeta.title[locale],
+            description: siteMeta.description[locale],
+            url: absolute(locale, "/"),
+            image: `${SITE_URL}/og.jpg`,
+            locale,
+            route: "/",
+          }),
+        );
+      }
 
       for (const study of Object.values(caseStudies)) {
         const project = getProject(study.slug);
         if (!project) throw new Error(`site-plugin: case study "${study.slug}" has no matching project`);
         const route = `/work/${study.slug}`;
-        const html = withPageMeta(template, {
-          title: `${project.title} — Frontend case study | Ahmed Naser`,
-          description: study.metaDescription,
-          url: `${SITE_URL}${route}`,
-          image: `${SITE_URL}/images/og/${study.slug}.jpg`,
-        });
-        fs.mkdirSync(path.join(outDir, route), { recursive: true });
-        fs.writeFileSync(path.join(outDir, route, "index.html"), html);
-        routes.push(route);
+        for (const locale of locales) {
+          write(
+            localizePath(locale, route),
+            withPageMeta(template, {
+              title: `${project.title[locale]} — ${ui.caseStudy.titleSuffix[locale]}`,
+              description: study.metaDescription[locale],
+              url: absolute(locale, route),
+              image: `${SITE_URL}/images/og/${study.slug}.jpg`,
+              locale,
+              route,
+            }),
+          );
+        }
       }
 
       fs.writeFileSync(
@@ -156,7 +210,7 @@ export const sitePlugin = ({ budgetKb }: Options): Plugin => {
       fs.writeFileSync(
         path.join(outDir, "sitemap.xml"),
         `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes
-          .map((route) => `  <url><loc>${SITE_URL}${route === "/" ? "/" : route}</loc><lastmod>${today}</lastmod></url>`)
+          .map((route) => `  <url><loc>${SITE_URL}${route}</loc><lastmod>${today}</lastmod></url>`)
           .join("\n")}\n</urlset>\n`,
       );
 

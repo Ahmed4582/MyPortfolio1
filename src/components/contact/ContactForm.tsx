@@ -1,31 +1,35 @@
 import { ArrowRight } from "lucide-react";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { profile } from "../../content/site";
+import { ui } from "../../content/ui";
+import { useLocale } from "../../i18n/context";
+import type { L } from "../../i18n/locale";
 import { cn } from "../../lib/cn";
 
 type Field = "name" | "email" | "message";
 type Values = Record<Field, string>;
-type Status = { type: "idle" | "submitting" | "success" | "error"; message: string };
+type Status = { type: "idle" | "submitting" | "success" | "error"; message: L | null };
 
 const empty: Values = { name: "", email: "", message: "" };
-const idle: Status = { type: "idle", message: "" };
+const idle: Status = { type: "idle", message: null };
 
 const validate = (values: Values) => {
-  const errors: Partial<Record<Field, string>> = {};
-  if (values.name.trim().length < 2) errors.name = "Enter at least 2 characters for your name.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = "Enter a valid email address.";
-  if (values.message.trim().length < 10) errors.message = "Enter a message of at least 10 characters.";
+  const errors: Partial<Record<Field, L>> = {};
+  if (values.name.trim().length < 2) errors.name = ui.contact.errName;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = ui.contact.errEmail;
+  if (values.message.trim().length < 10) errors.message = ui.contact.errMessage;
   return errors;
 };
 
-const fields: { name: Field; label: string; type?: string; autoComplete?: string; placeholder: string }[] = [
-  { name: "name", label: "Name", autoComplete: "name", placeholder: "Your name" },
-  { name: "email", label: "Email", type: "email", autoComplete: "email", placeholder: "you@company.com" },
+const fields: { name: Field; label: L; type?: string; autoComplete?: string; placeholder: L }[] = [
+  { name: "name", label: ui.contact.name, autoComplete: "name", placeholder: ui.contact.namePlaceholder },
+  { name: "email", label: ui.contact.email, type: "email", autoComplete: "email", placeholder: { en: "you@company.com", ar: "you@company.com" } },
 ];
 
 export const ContactForm = () => {
+  const { t } = useLocale();
   const [values, setValues] = useState<Values>(empty);
-  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
+  const [errors, setErrors] = useState<Partial<Record<Field, L>>>({});
   const [status, setStatus] = useState<Status>(idle);
   const submitting = status.type === "submitting";
 
@@ -49,11 +53,11 @@ export const ContactForm = () => {
 
     const { VITE_EMAILJS_SERVICE_ID: service, VITE_EMAILJS_TEMPLATE_ID: template, VITE_EMAILJS_PUBLIC_KEY: key } = import.meta.env;
     if (!service || !template || !key) {
-      setStatus({ type: "error", message: "The form is not configured right now. Please use the direct email link." });
+      setStatus({ type: "error", message: ui.contact.notConfigured });
       return;
     }
 
-    setStatus({ type: "submitting", message: "Sending your message…" });
+    setStatus({ type: "submitting", message: ui.contact.sendingStatus });
     try {
       // The email SDK is only downloaded when someone actually sends a message.
       const { default: emailjs } = await import("@emailjs/browser");
@@ -64,9 +68,9 @@ export const ContactForm = () => {
         title: `Message from ${values.name.trim()}`,
       }, key);
       setValues(empty);
-      setStatus({ type: "success", message: "Message sent — I’ll get back to you soon." });
+      setStatus({ type: "success", message: ui.contact.success });
     } catch {
-      setStatus({ type: "error", message: "The message could not be sent. Please try again or use the direct email link." });
+      setStatus({ type: "error", message: ui.contact.failure });
     }
   };
 
@@ -81,32 +85,33 @@ export const ContactForm = () => {
       <div className="grid gap-9 sm:grid-cols-2">
         {fields.map((field) => (
           <div key={field.name}>
-            <label htmlFor={`contact-${field.name}`} className="eyebrow text-fg">{field.label} <span className="text-muted">(required)</span></label>
+            <label htmlFor={`contact-${field.name}`} className="eyebrow text-fg">{t(field.label)} <span className="text-muted">{t(ui.contact.required)}</span></label>
             <input
               id={`contact-${field.name}`}
               name={field.name}
               type={field.type ?? "text"}
               autoComplete={field.autoComplete}
-              placeholder={field.placeholder}
+              placeholder={t(field.placeholder)}
               value={values[field.name]}
               onChange={onChange}
               disabled={submitting}
               aria-invalid={Boolean(errors[field.name])}
               aria-describedby={errors[field.name] ? `contact-${field.name}-error` : undefined}
               required
+              dir={field.name === "email" ? "ltr" : undefined}
               className={inputClass(field.name)}
             />
-            {errors[field.name] && <p id={`contact-${field.name}-error`} className="mt-2 text-sm text-red-300">{errors[field.name]}</p>}
+            {errors[field.name] && <p id={`contact-${field.name}-error`} className="mt-2 text-sm text-red-300">{t(errors[field.name]!)}</p>}
           </div>
         ))}
       </div>
       <div>
-        <label htmlFor="contact-message" className="eyebrow text-fg">Message <span className="text-muted">(required)</span></label>
+        <label htmlFor="contact-message" className="eyebrow text-fg">{t(ui.contact.message)} <span className="text-muted">{t(ui.contact.required)}</span></label>
         <textarea
           id="contact-message"
           name="message"
           rows={5}
-          placeholder="The product, the role, or the problem."
+          placeholder={t(ui.contact.messagePlaceholder)}
           value={values.message}
           onChange={onChange}
           disabled={submitting}
@@ -115,16 +120,16 @@ export const ContactForm = () => {
           required
           className={cn(inputClass("message"), "resize-y")}
         />
-        {errors.message && <p id="contact-message-error" className="mt-2 text-sm text-red-300">{errors.message}</p>}
+        {errors.message && <p id="contact-message-error" className="mt-2 text-sm text-red-300">{t(errors.message)}</p>}
       </div>
       <div className="flex flex-col-reverse items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
         <p role="status" aria-live="polite" className={cn("min-h-6 max-w-md text-sm leading-6", status.type === "success" ? "text-signal" : status.type === "error" ? "text-red-300" : "text-muted")}>
-          {status.message}
-          {status.type === "error" && <> <a href={`mailto:${profile.email}`} className="font-semibold text-fg underline underline-offset-4">Email me directly.</a></>}
+          {status.message && t(status.message)}
+          {status.type === "error" && <> <a href={`mailto:${profile.email}`} className="font-semibold text-fg underline underline-offset-4">{t(ui.contact.direct)}</a></>}
         </p>
         <button type="submit" disabled={submitting} className="btn-signal group w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
-          {submitting ? "Sending…" : "Send message"}
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          {t(submitting ? ui.contact.sending : ui.contact.send)}
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" aria-hidden="true" />
         </button>
       </div>
     </form>

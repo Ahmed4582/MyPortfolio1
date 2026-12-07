@@ -1,28 +1,40 @@
+import { l } from "../i18n/locale";
+
 export const SITE_URL = "https://my-portfolio1-jade.vercel.app";
+export const REPO_URL = "https://github.com/Ahmed4582/MyPortfolio1";
+export const sourceUrl = (file: string) => `${REPO_URL}/blob/main/${file}`;
 
 export const profile = {
-  name: "Ahmed Naser",
-  fullName: "Ahmed Naser Metwally",
-  role: "Frontend Engineer",
-  location: "Sharkia, Egypt",
+  name: l("Ahmed Naser", "أحمد ناصر"),
+  fullName: l("Ahmed Naser Metwally", "أحمد ناصر متولي"),
+  role: l("Frontend Engineer", "مهندس واجهات أمامية"),
+  location: l("Sharkia, Egypt", "الشرقية، مصر"),
+  availability: l("Open to roles · Europe & MENA", "متاح لفرص عمل · أوروبا والشرق الأوسط"),
   timezone: "UTC+2",
-  since: { label: "Nov 2023", iso: "2023-11" },
+  since: { label: l("Nov 2023", "نوفمبر 2023"), iso: "2023-11" },
   email: "an2900234@gmail.com",
   resumeUrl: "https://drive.google.com/file/d/10RVNng_lPuV5UnaWvZ-hMb5BPCkWQrd3/view?usp=sharing",
   github: "https://github.com/Ahmed4582",
   linkedin: "https://www.linkedin.com/in/ahmed-naser-95562140b",
-  description:
-    "Ahmed Naser is a frontend engineer building product interfaces with React, Next.js and TypeScript — with an AI-augmented, spec-driven delivery workflow.",
-} as const;
+};
+
+export const meta = {
+  title: l("Ahmed Naser — Frontend Engineer", "أحمد ناصر — مهندس واجهات أمامية"),
+  description: l(
+    "Ahmed Naser is a frontend engineer building product interfaces with React, Next.js and TypeScript — bilingual (EN/AR), RTL-native, with an AI-augmented, spec-driven delivery workflow.",
+    "أحمد ناصر مهندس واجهات أمامية يبني واجهات منتجات بـ React وNext.js وTypeScript — ثنائية اللغة وتدعم RTL أصلًا، بأسلوب تطوير مدعوم بالذكاء الاصطناعي ويبدأ من المواصفات.",
+  ),
+};
 
 /** Section ids are the single source of truth for anchors, nav, scroll-spy and the command palette. */
 export const sections = [
-  { id: "work", label: "Work", index: "01" },
-  { id: "approach", label: "Approach", index: "02" },
-  { id: "workflow", label: "Workflow", index: "03" },
-  { id: "measured", label: "Measured", index: "04" },
-  { id: "about", label: "About", index: "05" },
-  { id: "contact", label: "Contact", index: "06" },
+  { id: "work", label: l("Work", "الأعمال"), index: "01" },
+  { id: "shift", label: l("The shift", "التحوّل"), index: "02" },
+  { id: "approach", label: l("Approach", "المنهج"), index: "03" },
+  { id: "workflow", label: l("Workflow", "سير العمل"), index: "04" },
+  { id: "measured", label: l("Measured", "بالأرقام"), index: "05" },
+  { id: "about", label: l("About", "نبذة"), index: "06" },
+  { id: "contact", label: l("Contact", "تواصل"), index: "07" },
 ] as const;
 
 export type SectionId = (typeof sections)[number]["id"] | "top";
@@ -41,7 +53,7 @@ export const legacyAnchors: Record<string, SectionId> = {
 };
 
 export const socialLinks = [
-  { label: "GitHub", href: profile.github },
-  { label: "LinkedIn", href: profile.linkedin },
-  { label: "Email", href: `mailto:${profile.email}` },
+  { label: l("GitHub", "GitHub"), href: profile.github },
+  { label: l("LinkedIn", "LinkedIn"), href: profile.linkedin },
+  { label: l("Email", "البريد"), href: `mailto:${profile.email}` },
 ] as const;

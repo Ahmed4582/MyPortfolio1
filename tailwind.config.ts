@@ -16,9 +16,9 @@ export default {
         "line-strong": "var(--line-strong)",
       },
       fontFamily: {
-        sans: ["'Manrope Variable'", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["'IBM Plex Mono'", "ui-monospace", "SFMono-Regular", "monospace"],
-        serif: ["'Instrument Serif'", "ui-serif", "Georgia", "serif"],
+        sans: ["'Manrope Variable'", "'IBM Plex Sans Arabic'", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["'IBM Plex Mono'", "'IBM Plex Sans Arabic'", "ui-monospace", "SFMono-Regular", "monospace"],
+        serif: ["'Instrument Serif'", "Amiri", "ui-serif", "Georgia", "serif"],
       },
       maxWidth: { container: "var(--container)" },
       transitionTimingFunction: { out: "cubic-bezier(0.22, 1, 0.36, 1)" },

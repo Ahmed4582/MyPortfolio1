@@ -26,7 +26,7 @@ test("contact form validates and fails safely without EmailJS configuration", as
 test("layouts never overflow horizontally", async ({ page }) => {
   for (const viewport of [{ width: 360, height: 800 }, { width: 768, height: 1024 }, { width: 1440, height: 1000 }]) {
     await page.setViewportSize(viewport);
-    for (const path of ["/", "/work/seazone", "/?project=pos-dashboard"]) {
+    for (const path of ["/", "/work/seazone", "/?project=pos-dashboard", "/ar", "/ar/work/pos-dashboard", "/ar?project=seazone"]) {
       await page.goto(path);
       await expect(page.locator("main")).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
@@ -44,4 +44,15 @@ test("mobile menu is a modal dialog that navigates and closes @mobile", async ({
   await menu.getByRole("link", { name: /contact/i }).click();
   await expect(page.getByTestId("mobile-menu")).not.toHaveAttribute("open");
   await expect(page.locator("#contact")).toBeInViewport();
+});
+
+test("Arabic on a phone: switcher in the header, RTL menu navigates @mobile", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("header").getByTestId("lang-switch").click();
+  await expect(page).toHaveURL(/\/ar$/);
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await page.getByRole("button", { name: "افتح القائمة" }).click();
+  await page.getByRole("dialog", { name: "القائمة" }).getByRole("link", { name: "تواصل" }).click();
+  await expect(page.locator("#contact")).toBeInViewport();
+  await expect(page).toHaveURL(/\/ar#contact$/);
 });

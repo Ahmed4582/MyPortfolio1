@@ -3,7 +3,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": null,
-  "rewrites": [{ "source": "/work/:slug", "destination": "/work/:slug/index.html" }],
+  "rewrites": [
+    { "source": "/work/:slug", "destination": "/work/:slug/index.html" },
+    { "source": "/ar", "destination": "/ar/index.html" },
+    { "source": "/ar/work/:slug", "destination": "/ar/work/:slug/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { ArrowDownRight, ArrowUpRight, Command } from "lucide-react";
 import { profile } from "../../content/site";
 import { projects } from "../../content/projects";
+import { ui } from "../../content/ui";
+import { useLocale } from "../../i18n/context";
 import { EASE_OUT } from "../../lib/motion";
 import { usePalette } from "../../lib/palette";
 import { isApplePlatform } from "../../lib/platform";
@@ -40,6 +42,7 @@ const Line = ({ children, delay, className }: { children: ReactNode; delay: numb
 };
 
 export const Hero = () => {
+  const { t, rtl } = useLocale();
   const reduce = useReducedMotion();
   const palette = usePalette();
   const desktop = useMediaQuery("(min-width: 1024px)");
@@ -52,8 +55,8 @@ export const Hero = () => {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-[var(--header)]">
       {desktop && (
-        <div className="absolute inset-y-0 right-0 -z-10 w-[60%] [mask-image:linear-gradient(to_right,transparent,black_22%)]">
-          <SignalField className="h-full w-full" />
+        <div className="absolute inset-y-0 end-0 -z-10 w-[60%] [mask-image:linear-gradient(to_right,transparent,black_22%)] rtl:[mask-image:linear-gradient(to_left,transparent,black_22%)]">
+          <SignalField className="h-full w-full" rtl={rtl} />
         </div>
       )}
 
@@ -64,60 +67,59 @@ export const Hero = () => {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-signal" />
             </span>
-            Open to frontend roles
+            {t(profile.availability)}
           </span>
-          <span>{profile.location}</span>
-          <span>{profile.timezone}</span>
+          <span>{t(profile.location)}</span>
+          <span dir="ltr">{profile.timezone}</span>
         </m.p>
 
-        <h1 id="hero-title" className="display mt-8 max-w-[14ch] text-[clamp(3.4rem,10.5vw,10rem)] uppercase leading-[0.86]">
-          <span className="sr-only">{profile.name}, {profile.role}. </span>
-          <Line delay={0.1}>Frontend,</Line>{" "}
-          <Line delay={0.2}>engineered</Line>{" "}
-          <Line delay={0.3} className="accent-serif normal-case text-signal">with intent.</Line>
+        <h1 id="hero-title" className="display mt-8 max-w-[14ch] text-[clamp(3.4rem,10.5vw,10rem)] uppercase leading-[0.86] rtl:max-w-[12ch] rtl:text-[clamp(3.2rem,9.5vw,8.6rem)] rtl:leading-[1.15]">
+          <span className="sr-only">{t(profile.name)}, {t(profile.role)}. </span>
+          <Line delay={0.1}>{t(ui.hero.line1)}</Line>{" "}
+          <Line delay={0.2}>{t(ui.hero.line2)}</Line>{" "}
+          <Line delay={0.3} className="accent-serif normal-case text-signal">{t(ui.hero.accent)}</Line>
         </h1>
 
         <m.p {...fade(0.55)} className="mt-9 max-w-xl text-base leading-8 text-muted sm:text-lg">
-          I’m <strong className="font-semibold text-fg">{profile.name}</strong> — I build product interfaces with React, Next.js and TypeScript, and
-          ship them through an AI-augmented workflow where agents accelerate the work and engineering judgement decides what ships.
+          {t(ui.hero.intro)} <strong className="font-semibold text-fg">{t(profile.name)}</strong> — {t(ui.hero.lede)}
         </m.p>
 
         <m.div {...fade(0.65)} className="mt-10 flex flex-wrap items-center gap-3">
           <a href="#work" onClick={(event) => { event.preventDefault(); scrollToId("work"); }} className="btn-signal group">
-            Selected work
-            <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" aria-hidden="true" />
+            {t(ui.hero.cta)}
+            <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
           </a>
           <button type="button" onClick={palette.open} className="btn-ghost">
             <Command className="h-4 w-4" aria-hidden="true" />
-            Explore everything
+            {t(ui.hero.explore)}
             <span className="font-mono text-xs text-muted [@media(pointer:coarse)]:hidden">{isApplePlatform() ? "⌘K" : "Ctrl K"}</span>
           </button>
-          <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="group ml-1 inline-flex min-h-12 items-center gap-1.5 px-2 text-sm font-semibold text-muted transition-colors hover:text-fg">
-            <span className="link-underline">Resume</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="group ms-1 inline-flex min-h-12 items-center gap-1.5 px-2 text-sm font-semibold text-muted transition-colors hover:text-fg">
+            <span className="link-underline">{t(ui.resume)}</span>
+            <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
           </a>
         </m.div>
 
         {!desktop && (
           <m.figure {...fade(0.75)} className="relative -mx-[var(--gutter)] mt-12 h-64 border-y border-line">
-            <SignalField className="h-full w-full" />
-            <figcaption className="eyebrow absolute bottom-3 left-[var(--gutter)]">fig.01 — generative identity · tap to disturb</figcaption>
+            <SignalField className="h-full w-full" rtl={rtl} />
+            <figcaption className="eyebrow absolute bottom-3 start-[var(--gutter)]">{t(ui.hero.figureMobile)}</figcaption>
           </m.figure>
         )}
       </div>
 
       <m.div {...fade(0.8)} className="container-x flex flex-col gap-3 pb-6 sm:flex-row sm:items-end sm:justify-between">
         <dl className="flex gap-8 font-mono text-xs">
-          <div><dt className="eyebrow">Shipped</dt><dd className="mt-1 text-fg">{projects.length} interfaces</dd></div>
-          <div><dt className="eyebrow">Languages</dt><dd className="mt-1 text-fg">AR · EN · TR</dd></div>
-          <div><dt className="eyebrow">Since</dt><dd className="mt-1 text-fg"><time dateTime={profile.since.iso}>{profile.since.label}</time></dd></div>
+          <div><dt className="eyebrow">{t(ui.hero.shipped)}</dt><dd className="mt-1 text-fg">{projects.length} {t(ui.hero.interfaces)}</dd></div>
+          <div><dt className="eyebrow">{t(ui.hero.languages)}</dt><dd className="mt-1 text-fg" dir="ltr">AR · EN · TR</dd></div>
+          <div><dt className="eyebrow">{t(ui.hero.since)}</dt><dd className="mt-1 text-fg"><time dateTime={profile.since.iso}>{t(profile.since.label)}</time></dd></div>
         </dl>
-        <p className="eyebrow hidden max-w-xs text-right lg:block">
-          fig.01 — generative identity · canvas 2D · zero deps · <span className="text-fg">move or click</span>
+        <p className="eyebrow hidden max-w-xs text-end lg:block">
+          {t(ui.hero.figure)} · <span className="text-fg">{t(ui.hero.figureHint)}</span>
         </p>
       </m.div>
 
-      <div className="relative border-y border-line py-4" aria-hidden="true">
+      <div className="relative border-y border-line py-4" aria-hidden="true" dir="ltr">
         <div className="marquee flex w-max gap-10 whitespace-nowrap font-mono text-xs uppercase tracking-[0.18em] text-muted">
           {[...TICKER, ...TICKER].map((item, index) => (
             <span key={`${item}-${index}`} className="flex items-center gap-10">

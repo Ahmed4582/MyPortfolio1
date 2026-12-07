@@ -45,7 +45,7 @@ test("project dialog keeps focus through prev/next and restores it on close", as
 test("project dialogs are deep-linkable and only show public repositories", async ({ page }) => {
   await page.goto("/?project=caarbon");
   await expect(page.getByRole("dialog", { name: "Caarbon" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Source" })).toHaveAttribute("href", "https://github.com/Ahmed4582/caarbon");
+  await expect(page.getByTestId("project-dialog").getByRole("link", { name: "Source" })).toHaveAttribute("href", "https://github.com/Ahmed4582/caarbon");
 
   await page.goto("/?project=seensoal");
   await expect(page.getByRole("dialog", { name: "SeenSoal" })).toContainText("private repository");

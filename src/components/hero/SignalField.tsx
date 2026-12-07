@@ -1,18 +1,34 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
+import { TOKENS_EVENT } from "../../lib/tokens";
 
 /**
  * Generative identity: a particle field that drifts through a flow field,
- * then assembles into the "AN" monogram, holds, and releases again.
+ * then assembles into a glyph, holds, releases — and assembles the next one:
+ * the Latin monogram, the Arabic name, and code. Same system, both scripts.
  *
  * - Canvas 2D, zero dependencies (replaced a ~230 KB gzip WebGL stack).
- * - Colours come from the CSS tokens, so the identity stays in one place.
+ * - Colours come from the CSS tokens and follow them live (see the token playground).
  * - Pauses when off-screen or when the tab is hidden.
  * - Reduced motion renders a single, settled frame.
  */
 
 const PERIOD = 11;
-const MONOGRAM = "AN";
+const LATIN = "800 {size}px 'Manrope Variable', system-ui, sans-serif";
+const ARABIC = "700 {size}px 'IBM Plex Sans Arabic', 'Amiri', system-ui, sans-serif";
+const GLYPHS = {
+  ltr: [
+    { text: "AN", font: LATIN },
+    { text: "أحمد", font: ARABIC },
+    { text: "</>", font: LATIN },
+  ],
+  rtl: [
+    { text: "أحمد", font: ARABIC },
+    { text: "AN", font: LATIN },
+    { text: "</>", font: LATIN },
+  ],
+};
+type Glyph = (typeof GLYPHS)["ltr"][number];
 
 const smooth = (value: number) => {
   const t = Math.min(1, Math.max(0, value));
@@ -51,28 +67,37 @@ interface Field {
   ty: Float32Array;
   targeted: Uint8Array;
   groups: Group[];
+  /** Sampled target points per glyph; particles are re-targeted at the start of each cycle. */
+  glyphs: [number, number][][];
+  glyph: number;
+  ambientCount: number;
 }
 
 const readToken = (name: string, fallback: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
-const sampleMonogram = (width: number, height: number) => {
+const sampleGlyph = (glyph: Glyph, width: number, height: number, rtl: boolean) => {
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.floor(width));
   canvas.height = Math.max(1, Math.floor(height));
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) return [];
-  // On wide canvases the monogram sits right of centre so it never collides with the headline.
+  // On wide canvases the glyph sits away from the headline: right of centre in LTR, left in RTL.
   const wide = width > 640;
-  const size = wide ? Math.min(height * 0.5, width * 0.36) : Math.min(height * 0.5, width * 0.6);
-  const centerX = wide ? width * 0.64 : width / 2;
+  let size = wide ? Math.min(height * 0.5, width * 0.36) : Math.min(height * 0.5, width * 0.6);
+  const centerX = wide ? width * (rtl ? 0.36 : 0.64) : width / 2;
+  const maxWidth = wide ? width * 0.56 : width * 0.86;
+  context.font = glyph.font.replace("{size}", String(size));
+  const measured = context.measureText(glyph.text).width;
+  if (measured > maxWidth) size *= maxWidth / measured;
+  context.font = glyph.font.replace("{size}", String(size));
   context.fillStyle = "#fff";
   context.textAlign = "center";
   context.textBaseline = "middle";
-  context.font = `800 ${size}px 'Manrope Variable', system-ui, sans-serif`;
-  context.fillText(MONOGRAM, centerX, height * 0.5 + size * 0.04);
+  context.direction = /[\u0600-\u06ff]/.test(glyph.text) ? "rtl" : "ltr";
+  context.fillText(glyph.text, centerX, height * 0.5 + size * 0.04);
 
-  const step = Math.max(4, Math.round(width / 160));
+  const step = Math.max(3, Math.round(width / 200));
   const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
   const points: [number, number][] = [];
   for (let y = 0; y < canvas.height; y += step) {
@@ -87,10 +112,33 @@ const sampleMonogram = (width: number, height: number) => {
   return points;
 };
 
-const createField = (width: number, height: number): Field => {
-  const points = sampleMonogram(width, height);
+const colorize = (field: Field) => {
+  const fg = readToken("--fg", "#eceae4");
+  const signal = readToken("--signal", "#d4ff3a");
+  const iris = readToken("--iris", "#8b7cff");
+  const colors = [fg, fg, signal, iris];
+  field.groups.forEach((group, index) => {
+    group.color = colors[index] ?? fg;
+  });
+};
+
+/** Points every targeted particle at the given glyph; glyphs with fewer samples wrap around. */
+const target = (field: Field, glyph: number) => {
+  const points = field.glyphs[glyph];
+  field.glyph = glyph;
+  if (!points || points.length === 0) return;
+  for (let i = field.ambientCount, k = 0; i < field.count; i += 1, k += 1) {
+    const point = points[k % points.length]!;
+    field.tx[i] = point[0];
+    field.ty[i] = point[1];
+  }
+};
+
+const createField = (width: number, height: number, rtl: boolean): Field => {
+  const glyphs = GLYPHS[rtl ? "rtl" : "ltr"].map((glyph) => sampleGlyph(glyph, width, height, rtl));
+  const available = Math.max(...glyphs.map((points) => points.length), 0);
   const cap = width < 640 ? 900 : 2200;
-  const targetedCount = Math.min(points.length, Math.round(cap * 0.78));
+  const targetedCount = Math.min(available, Math.round(cap * 0.78));
   const ambientCount = Math.min(cap - targetedCount, Math.round(targetedCount * 0.4) + 80);
   const count = targetedCount + ambientCount;
 
@@ -106,48 +154,35 @@ const createField = (width: number, height: number): Field => {
     ty: new Float32Array(count),
     targeted: new Uint8Array(count),
     groups: [],
+    glyphs,
+    glyph: 0,
+    ambientCount,
   };
-
-  const fg = readToken("--fg", "#eceae4");
-  const signal = readToken("--signal", "#d4ff3a");
-  const iris = readToken("--iris", "#8b7cff");
 
   // Particles are laid out contiguously by colour so each frame needs only a handful of fillStyle changes.
   const signalCount = Math.round(targetedCount * 0.12);
   const irisCount = Math.round(targetedCount * 0.08);
-  const plan: Omit<Group, "start" | "end">[] = [
-    { color: fg, alpha: 0.22 },
-    { color: fg, alpha: 0.78 },
-    { color: signal, alpha: 0.95 },
-    { color: iris, alpha: 0.9 },
-  ];
+  const alphas = [0.22, 0.78, 0.95, 0.9];
   const sizes = [ambientCount, targetedCount - signalCount - irisCount, signalCount, irisCount];
 
   let cursor = 0;
-  plan.forEach((group, index) => {
+  alphas.forEach((alpha, index) => {
     const size = sizes[index] ?? 0;
-    field.groups.push({ ...group, start: cursor, end: cursor + size });
+    field.groups.push({ color: "#fff", alpha, start: cursor, end: cursor + size });
     cursor += size;
   });
+  colorize(field);
 
-  let pointIndex = 0;
   for (let i = 0; i < count; i += 1) {
     field.x[i] = Math.random() * width;
     field.y[i] = Math.random() * height;
-    if (i >= ambientCount) {
-      const point = points[pointIndex];
-      pointIndex += 1;
-      if (point) {
-        field.tx[i] = point[0];
-        field.ty[i] = point[1];
-        field.targeted[i] = 1;
-      }
-    }
+    if (i >= ambientCount) field.targeted[i] = 1;
   }
+  target(field, 0);
   return field;
 };
 
-export const SignalField = ({ className }: { className?: string }) => {
+export const SignalField = ({ className, rtl = false }: { className?: string; rtl?: boolean }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -157,7 +192,7 @@ export const SignalField = ({ className }: { className?: string }) => {
     const context = canvas?.getContext("2d", { alpha: false });
     if (!canvas || !host || !context) return undefined;
 
-    const ink = readToken("--ink", "#0b0c0e");
+    let ink = readToken("--ink", "#0b0c0e");
     const pointer = { x: -9999, y: -9999 };
     let field: Field | null = null;
     let frame = 0;
@@ -197,6 +232,8 @@ export const SignalField = ({ className }: { className?: string }) => {
       const t = (now - startedAt) / 1000;
       const form = formAmount(t);
       const { width, height } = field;
+      const glyph = Math.floor(t / PERIOD) % field.glyphs.length;
+      if (glyph !== field.glyph) target(field, glyph);
 
       for (let i = 0; i < field.count; i += 1) {
         const x = field.x[i]!;
@@ -257,14 +294,14 @@ export const SignalField = ({ className }: { className?: string }) => {
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
       try {
         await Promise.race([
-          document.fonts.load("800 100px 'Manrope Variable'"),
-          new Promise((resolve) => setTimeout(resolve, 1200)),
+          Promise.all([document.fonts.load("800 100px 'Manrope Variable'"), document.fonts.load("700 100px 'IBM Plex Sans Arabic'", "أحمد")]),
+          new Promise((resolve) => setTimeout(resolve, 1500)),
         ]);
       } catch {
         /* sample with the fallback font */
       }
       if (disposed) return;
-      field = createField(rect.width, rect.height);
+      field = createField(rect.width, rect.height, rtl);
       canvas.dataset.state = reduceMotion ? "static" : "running";
       if (reduceMotion) settle();
       else schedule();
@@ -284,6 +321,12 @@ export const SignalField = ({ className }: { className?: string }) => {
     intersection.observe(canvas);
 
     const onVisibility = () => schedule();
+    const onTokens = () => {
+      ink = readToken("--ink", "#0b0c0e");
+      if (!field) return;
+      colorize(field);
+      if (reduceMotion) paint(true);
+    };
     const onPointerMove = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       pointer.x = event.clientX - rect.left;
@@ -310,6 +353,7 @@ export const SignalField = ({ className }: { className?: string }) => {
     };
 
     document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener(TOKENS_EVENT, onTokens);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerdown", onPointerDown, { passive: true });
     document.documentElement.addEventListener("pointerleave", onPointerLeave);
@@ -320,11 +364,12 @@ export const SignalField = ({ className }: { className?: string }) => {
       resizeObserver.disconnect();
       intersection.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener(TOKENS_EVENT, onTokens);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerdown", onPointerDown);
       document.documentElement.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, rtl]);
 
   return <canvas ref={canvasRef} className={className} aria-hidden="true" data-testid="signal-field" />;
 };
