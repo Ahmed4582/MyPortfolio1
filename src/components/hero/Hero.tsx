@@ -101,7 +101,7 @@ export const Hero = () => {
         </m.div>
 
         {!desktop && (
-          <m.figure {...fade(0.75)} className="relative -mx-[var(--gutter)] mt-12 h-64 border-y border-line">
+          <m.figure {...fade(0.75)} className="relative -mx-[var(--gutter)] mt-12 h-72 border-y border-line">
             <SignalField className="h-full w-full" rtl={rtl} />
             <figcaption className="eyebrow absolute bottom-3 start-[var(--gutter)]">{t(ui.hero.figureMobile)}</figcaption>
           </m.figure>
