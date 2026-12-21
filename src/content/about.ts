@@ -51,7 +51,7 @@ export const experience = [
     ],
   },
   {
-    role: l("Full-Stack Engineer · Frontend-focused", "مهندس Full-Stack · بتركيز على الواجهات الأمامية"),
+    role: l("Frontend Engineer", "مهندس واجهات أمامية"),
     org: l("Freelance & contract", "عمل حر وتعاقدي"),
     period: { from: l("Nov 2023", "نوفمبر 2023"), to: l("Present", "حتى الآن"), iso: "2023-11" },
     points: [
@@ -79,8 +79,7 @@ export const toolbox = [
   { group: l("Core", "الأساس"), items: ["TypeScript", "React", "Next.js", "JavaScript"] },
   { group: l("Interface", "الواجهة"), items: ["Tailwind CSS", "Radix UI", "shadcn/ui", "Framer Motion", "Canvas 2D"] },
   { group: l("i18n", "التوطين"), items: ["RTL / LTR", "i18next", "Logical CSS", "Arabic typography"] },
-  { group: l("State", "الحالة"), items: ["TanStack Query", "Redux Toolkit"] },
-  { group: l("Backend & data", "الخلفية والبيانات"), items: ["Node.js", "Express", "PostgreSQL", "REST APIs", "Supabase", "Firebase", "Auth flows"] },
+  { group: l("Data & state", "البيانات والحالة"), items: ["TanStack Query", "Redux Toolkit", "REST APIs", "Supabase", "Firebase"] },
   { group: l("Quality", "الجودة"), items: ["Playwright", "ESLint", "GitHub Actions", "Vite"] },
   { group: l("AI workflow", "سير عمل AI"), items: ["Claude Code", "Spec Kit", "Agentic coding", "AI code review"] },
 ];

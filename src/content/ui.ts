@@ -14,21 +14,19 @@ export const ui = {
   switchLanguage: l("Read this page in Arabic", "Read this page in English"),
 
   hero: {
-    line1: l("Full-stack,", "متكامل،"),
-    line2: l("frontend", "والواجهة"),
-    accent: l("first.", "أولًا."),
+    line1: l("Frontend,", "واجهات"),
+    line2: l("engineered", "مصمَّمة"),
+    accent: l("with intent.", "بوعي هندسي."),
     lede: l(
-      "I build products with React, Next.js and TypeScript — frontend first, and comfortable across the stack: APIs, data and auth. In English and Arabic, LTR and RTL — shipped through an AI-augmented workflow where agents accelerate the work and engineering judgement decides what ships.",
-      "أبني منتجات بـ React وNext.js وTypeScript — الواجهة أولًا، مع فهم عملي لباقي الطبقات: الـ APIs والبيانات والمصادقة. بالعربية والإنجليزية، من اليمين ومن اليسار — وأطلقها عبر سير عمل مدعوم بالذكاء الاصطناعي: الوكلاء يسرّعون التنفيذ، والحكم الهندسي يقرر ما يصل إلى المستخدم.",
+      "I build product interfaces with React, Next.js and TypeScript — in English and Arabic, LTR and RTL — and ship them through an AI-augmented workflow where agents accelerate the work and engineering judgement decides what ships.",
+      "أبني واجهات منتجات بـ React وNext.js وTypeScript — بالعربية والإنجليزية، من اليمين ومن اليسار — وأطلقها عبر سير عمل مدعوم بالذكاء الاصطناعي: الوكلاء يسرّعون التنفيذ، والحكم الهندسي يقرر ما يصل إلى المستخدم.",
     ),
     intro: l("I’m", "أنا"),
     ticker: [
       l("React", "React"),
       l("Next.js", "Next.js"),
       l("TypeScript", "TypeScript"),
-      l("Node.js", "Node.js"),
-      l("REST APIs", "REST APIs"),
-      l("PostgreSQL", "PostgreSQL"),
+      l("Tailwind CSS", "Tailwind CSS"),
       l("Design systems", "أنظمة التصميم"),
       l("RTL / LTR", "RTL / LTR"),
       l("Server state", "حالة الخادم"),
@@ -132,8 +130,8 @@ export const ui = {
     title: [l("Engineer first.", "مهندس أولًا."), l("Taste", "والذوق"), l("always.", "دائمًا.")],
     portrait: l("Portrait of", "صورة"),
     lead: l(
-      "I turn complex product requirements into interfaces that stay clear, fast and maintainable — and I understand the APIs and data behind them well enough to own a feature end to end. Then I make the decisions explicit.",
-      "أحوّل متطلبات المنتجات المعقدة إلى واجهات تبقى واضحة وسريعة وقابلة للصيانة — وأفهم الـ APIs والبيانات التي خلفها بما يكفي لأملك الميزة من أولها لآخرها. ثم أجعل القرارات صريحة ومكتوبة.",
+      "I turn complex product requirements into interfaces that stay clear, fast and maintainable — then make the decisions behind them explicit.",
+      "أحوّل متطلبات المنتجات المعقدة إلى واجهات تبقى واضحة وسريعة وقابلة للصيانة — ثم أجعل القرارات التي خلفها صريحة ومكتوبة.",
     ),
     body: l(
       "My work spans dashboards, marketplaces, SaaS and commerce in React and Next.js, for clients across Egypt and the Gulf. I treat interfaces as systems: tokens before components, state where it is owned, performance as a budget, RTL as a first-class layout — not an afterthought. AI is part of how I work every day: leverage on well-specified problems, never a substitute for understanding them.",
@@ -147,8 +145,8 @@ export const ui = {
     label: l("Contact", "تواصل"),
     title: [l("Let’s build something", "لنبنِ شيئًا"), l("precise.", "دقيقًا.")],
     lede: l(
-      "Hiring for a full-stack or frontend role in Europe or the Middle East, or have a product that needs a careful interface? Send a message and let’s talk.",
-      "تبحث عن مهندس Full-Stack أو واجهات أمامية في أوروبا أو الشرق الأوسط، أو لديك منتج يحتاج واجهة متقنة؟ أرسل رسالة ولنتحدث.",
+      "Hiring for a frontend role in Europe or the Middle East, or have a product that needs a careful interface? Send a message and let’s talk.",
+      "تبحث عن مهندس واجهات أمامية في أوروبا أو الشرق الأوسط، أو لديك منتج يحتاج واجهة متقنة؟ أرسل رسالة ولنتحدث.",
     ),
     email: l("Email", "البريد الإلكتروني"),
     copy: l("Copy email address", "انسخ البريد الإلكتروني"),

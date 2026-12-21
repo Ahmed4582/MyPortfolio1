@@ -1,4 +1,4 @@
-# Ahmed Naser — Full-Stack Engineer · Frontend-focused
+# Ahmed Naser — Frontend Engineer
 
 Source of my portfolio: **[www.ahmednasser.online](https://www.ahmednasser.online)**
 

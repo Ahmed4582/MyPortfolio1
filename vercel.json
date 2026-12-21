@@ -26,7 +26,7 @@
       "source": "/resume.pdf",
       "headers": [
         { "key": "Content-Security-Policy", "value": "default-src 'none'; frame-ancestors 'none'" },
-        { "key": "Content-Disposition", "value": "inline; filename=\"Ahmed_Naser_Full-Stack_Engineer_Resume.pdf\"" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"Ahmed_Naser_Frontend_Engineer_Resume.pdf\"" },
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]
     },

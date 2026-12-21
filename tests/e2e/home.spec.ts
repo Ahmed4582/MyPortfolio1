@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("hero renders the identity and the generative field runs on desktop", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/Ahmed Naser, Full-Stack Engineer · Frontend-focused\. Full-stack, frontend first\./);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(/Ahmed Naser, Frontend Engineer\. Frontend, engineered with intent\./);
   await expect(page.locator("main h1")).toHaveCount(1);
   await expect(page.getByTestId("signal-field")).toHaveAttribute("data-state", "running");
   await expect(page.getByRole("link", { name: "Selected work" })).toBeVisible();
