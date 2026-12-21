@@ -7,7 +7,7 @@ export const sourceUrl = (file: string) => `${REPO_URL}/blob/main/${file}`;
 export const profile = {
   name: l("Ahmed Naser", "أحمد ناصر"),
   fullName: l("Ahmed Naser Metwally", "أحمد ناصر متولي"),
-  role: l("Frontend Engineer", "مهندس واجهات أمامية"),
+  role: l("Full-Stack Engineer · Frontend-focused", "مهندس Full-Stack · بتركيز على الواجهات الأمامية"),
   location: l("Sharkia, Egypt", "الشرقية، مصر"),
   availability: l("Open to roles · Europe & MENA", "متاح لفرص عمل · أوروبا والشرق الأوسط"),
   timezone: "UTC+2",
@@ -19,10 +19,10 @@ export const profile = {
 };
 
 export const meta = {
-  title: l("Ahmed Naser — Frontend Engineer", "أحمد ناصر — مهندس واجهات أمامية"),
+  title: l("Ahmed Naser — Full-Stack Engineer · Frontend-focused", "أحمد ناصر — مهندس Full-Stack · بتركيز على الواجهات الأمامية"),
   description: l(
-    "Ahmed Naser is a frontend engineer building product interfaces with React, Next.js and TypeScript — bilingual (EN/AR), RTL-native, with an AI-augmented, spec-driven delivery workflow.",
-    "أحمد ناصر مهندس واجهات أمامية يبني واجهات منتجات بـ React وNext.js وTypeScript — ثنائية اللغة وتدعم RTL أصلًا، بأسلوب تطوير مدعوم بالذكاء الاصطناعي ويبدأ من المواصفات.",
+    "Ahmed Naser is a frontend-focused full-stack engineer building products with React, Next.js and TypeScript — at home across APIs, data and auth, bilingual (EN/AR), RTL-native, with an AI-augmented, spec-driven delivery workflow.",
+    "أحمد ناصر مهندس Full-Stack بتركيز على الواجهات الأمامية، يبني منتجات بـ React وNext.js وTypeScript — ويتعامل بثقة مع الـ APIs والبيانات والمصادقة، ثنائية اللغة وتدعم RTL أصلًا، بأسلوب تطوير مدعوم بالذكاء الاصطناعي ويبدأ من المواصفات.",
   ),
 };
 

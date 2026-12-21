@@ -17,9 +17,65 @@ export interface CaseStudy {
 const role = l("Frontend engineer", "مهندس واجهات أمامية");
 
 export const caseStudies: Record<string, CaseStudy> = {
+  edfa3ly: {
+    slug: "edfa3ly",
+    index: "01",
+    role: l("Frontend engineer — customer web app and admin dashboard", "مهندس واجهات — تطبيق العميل ولوحة الإدارة"),
+    statement: l(
+      "A subscription ordered in a minute, and an operations room that sees every order move in real time.",
+      "اشتراك يُطلب في دقيقة، وغرفة تشغيل ترى كل طلب يتحرك لحظة بلحظة.",
+    ),
+    metaDescription: l(
+      "Case study: Edfa3ly, a digital subscriptions platform — customer ordering with live tracking, and an Arabic RTL admin for orders, payments, real-time support and Telegram.",
+      "دراسة حالة: ادفعلي، منصة اشتراكات رقمية — طلب العميل مع تتبع مباشر، ولوحة إدارة عربية للطلبات والمدفوعات والدعم اللحظي وتيليجرام.",
+    ),
+    overview: [
+      l(
+        "Edfa3ly gets customers the digital subscriptions they want without the hassle: pick a service and a plan, choose how it is fulfilled, and the team handles the rest — with a live order status, Telegram updates and chat on orders that need the customer’s own account.",
+        "يوفّر ادفعلي للعميل الاشتراك الرقمي الذي يريده دون عناء: يختار الخدمة والخطة وطريقة التنفيذ، ويتكفّل الفريق بالباقي — مع حالة طلب مباشرة، وتحديثات تيليجرام، ومحادثة للطلبات التي تحتاج حساب العميل الشخصي.",
+      ),
+      l(
+        "I built both sides of the frontend: the customer web app and the Arabic, right-to-left admin that runs the business — orders, subscriptions, manual payments, pricing, catalogue, support, Telegram and audit logs, across more than thirty routes.",
+        "بنيت جانبي الواجهة: تطبيق العميل، ولوحة الإدارة العربية من اليمين لليسار التي تدير النشاط كله — الطلبات والاشتراكات والمدفوعات اليدوية والتسعير والكتالوج والدعم وتيليجرام وسجل المراجعة، في أكثر من ثلاثين مسارًا.",
+      ),
+    ],
+    contribution: [
+      l("Customer ordering flow: service and plan selection, fulfilment method, live order status.", "مسار طلب العميل: اختيار الخدمة والخطة وطريقة التنفيذ، وحالة طلب مباشرة."),
+      l("Admin order lifecycle: assign, start processing, confirm payment, provision and complete.", "دورة حياة الطلب في الإدارة: تعيين، وبدء التنفيذ، وتأكيد الدفع، والتجهيز، والإكمال."),
+      l("Real-time order chat and support tickets over Socket.IO.", "محادثة طلبات وتذاكر دعم لحظية عبر Socket.IO."),
+      l("Finance, manual payments queue, pricing and payment settings, Telegram campaigns and audit logs.", "المالية، وطابور المدفوعات اليدوية، وإعدادات التسعير والدفع، وحملات تيليجرام، وسجل المراجعة."),
+    ],
+    implementation: [
+      { label: l("Workspace", "مساحة العمل"), title: "Turborepo + pnpm", copy: l("The admin app sits beside shared UI and auth packages, so form schemas and primitives have one source.", "تطبيق الإدارة يعيش بجوار حزم مشتركة للواجهة والمصادقة، فمخططات النماذج والمكونات الأساسية لها مصدر واحد.") },
+      { label: l("Architecture", "المعمارية"), title: "Feature-Sliced Design", copy: l("Code is split into pages, features, entities and shared layers — one folder per user action, such as assigning an order.", "الكود مقسم إلى طبقات صفحات وميزات وكيانات ومشترك — مجلد لكل فعل يقوم به المستخدم، مثل تعيين طلب.") },
+      { label: l("Forms & contracts", "النماذج والعقود"), title: "React Hook Form + Zod", copy: l("Every form is validated against a Zod schema that mirrors the API contract.", "كل نموذج يُتحقق منه بمخطط Zod يطابق عقد الـ API.") },
+      { label: l("Delivery", "التسليم"), title: "Docker + GitHub Actions", copy: l("Containerised builds with separate staging and production deploy workflows.", "بناء داخل حاويات مع مسارات نشر منفصلة للتجريبي والإنتاج.") },
+    ],
+    challenges: [
+      {
+        title: l("Working against the backend", "العمل مقابل الخادم"),
+        problem: l("Thirty-plus admin routes talk to one API with tokens that expire, role-based access and error states on every screen.", "أكثر من ثلاثين مسار إدارة تتعامل مع API واحد بتوكنات تنتهي صلاحيتها، وصلاحيات حسب الدور، وحالات خطأ في كل شاشة."),
+        approach: l("One API client with an access-token interceptor, route guards for admin, guest and public pages, and typed request and response shapes.", "عميل API واحد بـ interceptor لتوكن الوصول، وحراسة مسارات لصفحات الإدارة والضيوف والعامة، وأشكال طلبات واستجابات مكتوبة الأنواع."),
+        result: l("Screens consume the API the same way everywhere; auth and failure handling live in one place, not in every page.", "كل الشاشات تستهلك الـ API بنفس الطريقة؛ المصادقة ومعالجة الأخطاء في مكان واحد، لا في كل صفحة."),
+      },
+      {
+        title: l("Real-time without surprises", "لحظي بدون مفاجآت"),
+        problem: l("Order chat and support sessions arrive over WebSockets, where a malformed event can quietly corrupt the UI.", "محادثات الطلبات وجلسات الدعم تصل عبر WebSockets، وأي حدث بشكل خاطئ يمكن أن يفسد الواجهة بصمت."),
+        approach: l("Socket clients live in the entity layer, and incoming events are validated before they reach state.", "عملاء الـ Socket يعيشون في طبقة الكيانات، والأحداث الواردة يُتحقق منها قبل أن تصل للحالة."),
+        result: l("Operators see live conversations, and bad payloads are rejected at the edge instead of crashing a page.", "فريق التشغيل يرى المحادثات مباشرة، والبيانات الخاطئة تُرفض عند الحافة بدل أن تُسقط الصفحة."),
+      },
+      {
+        title: l("An admin that stays consistent", "لوحة إدارة تبقى متسقة"),
+        problem: l("A fast-growing admin drifted: page-specific filters, duplicated dialogs, raw backend codes shown to operators.", "لوحة إدارة تنمو بسرعة بدأت تنحرف: فلاتر خاصة بكل صفحة، ونوافذ مكررة، وأكواد خادم خام تظهر لفريق التشغيل."),
+        approach: l("A structured UX audit of every route at desktop and mobile widths, then normalisation onto shared tables, status badges, pagination and dialogs.", "مراجعة UX منظمة لكل مسار على عرض الديسكتوب والموبايل، ثم توحيد على جداول وشارات حالة وترقيم ونوافذ مشتركة."),
+        result: l("Forty-three issues found and prioritised, with one set of primitives to fix them against.", "ثلاثة وأربعون مشكلة اكتُشفت ورُتبت حسب الأولوية، مع مجموعة مكونات واحدة لإصلاحها عليها."),
+      },
+    ],
+    next: "seazone",
+  },
   seazone: {
     slug: "seazone",
-    index: "01",
+    index: "02",
     role,
     statement: l(
       "One shipment journey — from customs code to delivered — instead of five disconnected tools.",
@@ -67,7 +123,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   meiskan: {
     slug: "meiskan",
-    index: "02",
+    index: "03",
     role,
     statement: l(
       "Two sides of a marketplace, one coherent workflow — before and after the deal.",
@@ -115,7 +171,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
   "pos-dashboard": {
     slug: "pos-dashboard",
-    index: "03",
+    index: "04",
     role,
     statement: l(
       "Dense operational tooling, made navigable in three languages and two directions.",
@@ -167,7 +223,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         result: l("An interactive visual layer for operational reporting.", "طبقة بصرية تفاعلية للتقارير التشغيلية."),
       },
     ],
-    next: "seazone",
+    next: "edfa3ly",
   },
 };
 

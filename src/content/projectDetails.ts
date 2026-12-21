@@ -5,6 +5,66 @@ import { l, type L } from "../i18n/locale";
  * Kept apart from `projects.ts` so it ships in the dialog's lazy chunk, not the initial bundle.
  */
 export const projectDetails: Record<string, { description: L; features: L[] }> = {
+  edfa3ly: {
+    description: l(
+      "A digital subscriptions service: customers pick a service and plan, choose how it is fulfilled, and follow the order live with Telegram updates and in-order chat. Behind it, an Arabic admin runs orders, manual payments, plans, support tickets, Telegram campaigns and audit logs.",
+      "خدمة اشتراكات رقمية: العميل يختار الخدمة والخطة وطريقة التنفيذ، ويتابع طلبه مباشرة مع تحديثات تيليجرام ومحادثة داخل الطلب. وخلفها لوحة إدارة عربية تدير الطلبات والمدفوعات اليدوية والخطط وتذاكر الدعم وحملات تيليجرام وسجل المراجعة.",
+    ),
+    features: [
+      l("Live order workflow from payment to delivery", "مسار طلب مباشر من الدفع حتى التسليم"),
+      l("Real-time order and support chat (Socket.IO)", "محادثة طلبات ودعم لحظية (Socket.IO)"),
+      l("Manual payments queue and pricing settings", "طابور مدفوعات يدوية وإعدادات التسعير"),
+      l("Telegram notifications and campaigns", "إشعارات وحملات تيليجرام"),
+    ],
+  },
+  "seazone-dashboard": {
+    description: l(
+      "The admin dashboard behind SeaZone: shipments with approval and pricing review, containers and shipment groups, tracking events, customers, support tickets, page content and locales — in Arabic and English, with role-based permissions, Vitest coverage and a Docker deployment.",
+      "لوحة الإدارة خلف SeaZone: شحنات بموافقة ومراجعة أسعار، وحاويات ومجموعات شحن، وأحداث تتبع، وعملاء، وتذاكر دعم، ومحتوى صفحات ولغات — بالعربية والإنجليزية، بصلاحيات حسب الدور واختبارات Vitest ونشر عبر Docker.",
+    ),
+    features: [
+      l("Shipments with filters as URL state", "شحنات بفلاتر محفوظة في الرابط"),
+      l("Containers, groups and live tracking", "حاويات ومجموعات وتتبع مباشر"),
+      l("Role-based permissions on pages and actions", "صلاحيات حسب الدور على الصفحات والأفعال"),
+      l("OTP sign-in with token refresh", "تسجيل دخول بـ OTP مع تجديد التوكن"),
+    ],
+  },
+  "sheep-market": {
+    description: l(
+      "The admin dashboard of a Kuwaiti livestock marketplace app, where sheep and accessories sellers, customers, auctions, live streams, products, reviews, categories and breeds are managed in one Arabic RTL interface.",
+      "لوحة إدارة تطبيق سوق مواشي كويتي، تُدار منها حسابات بائعي المواشي والمستلزمات والعملاء والمزادات والبث المباشر والمنتجات والمراجعات والتصنيفات والسلالات في واجهة عربية واحدة من اليمين لليسار.",
+    ),
+    features: [
+      l("Sellers and customers management", "إدارة البائعين والعملاء"),
+      l("Auctions and live streams", "المزادات والبث المباشر"),
+      l("Products, categories and breeds", "المنتجات والتصنيفات والسلالات"),
+      l("Overview with live counts", "نظرة عامة بأرقام مباشرة"),
+    ],
+  },
+  onpoint: {
+    description: l(
+      "The website of a Kuwaiti technology company covering web, mobile, ERP and AI work, with service and product catalogues, subscriptions, ordering, PayPal checkout and Apple sign-in — in Arabic and English.",
+      "موقع شركة تقنية كويتية تعمل في الويب والموبايل وأنظمة ERP والذكاء الاصطناعي، فيه كتالوج خدمات ومنتجات واشتراكات وطلب ودفع عبر PayPal وتسجيل دخول بـ Apple — بالعربية والإنجليزية.",
+    ),
+    features: [
+      l("Arabic and English with next-intl", "عربي وإنجليزي بـ next-intl"),
+      l("Services, products and subscriptions", "خدمات ومنتجات واشتراكات"),
+      l("Ordering with PayPal checkout", "طلب ودفع عبر PayPal"),
+      l("Apple sign-in and customer profile", "تسجيل دخول بـ Apple وملف العميل"),
+    ],
+  },
+  aura: {
+    description: l(
+      "An Arabic, right-to-left perfume store for the Saudi market: promotional banners, category browsing, offers, new arrivals, best sellers and a cart.",
+      "متجر عطور عربي من اليمين لليسار للسوق السعودي: بانرات عروض، وتصفح بالتصنيفات، وخصومات، ووصل حديثًا، والأكثر مبيعًا، وسلة مشتريات.",
+    ),
+    features: [
+      l("RTL storefront for the Saudi market", "متجر RTL للسوق السعودي"),
+      l("Promotions and offer banners", "عروض وبانرات خصومات"),
+      l("Category and best-seller browsing", "تصفح بالتصنيفات والأكثر مبيعًا"),
+      l("Cart and account", "سلة وحساب"),
+    ],
+  },
   seazone: {
     description: l(
       "A logistics platform covering the full shipment journey — service discovery, air and sea freight, customs HS code checking, booking, live tracking — plus a dashboard for shipments, customer requests and operational workflow.",
@@ -55,14 +115,14 @@ export const projectDetails: Record<string, { description: L; features: L[] }> =
   },
   seensoal: {
     description: l(
-      "A SaaS platform for marketing automation and customer communication: campaigns, bulk messages, chatbots, live support and multi-channel interaction management.",
-      "منصة SaaS لأتمتة التسويق والتواصل مع العملاء: حملات، ورسائل جماعية، وروبوتات محادثة، ودعم مباشر، وإدارة تفاعل متعدد القنوات.",
+      "A Kuwaiti team trivia game: players pick themed categories — Gulf series, Kuwaiti landmarks, theatre — answer in turns, and points are scored live on correctness and speed.",
+      "لعبة أسئلة كويتية جماعية: الفرق تختار فئات بمواضيع محلية — مسلسلات خليجية، ومعالم الكويت، والمسرح — وتجاوب بالتناوب، والنقاط تُحتسب مباشرة حسب صحة الإجابة وسرعتها.",
     ),
     features: [
-      l("Campaign and bulk messaging", "الحملات والرسائل الجماعية"),
-      l("Multi-channel inbox", "صندوق وارد متعدد القنوات"),
-      l("Chatbot and live support", "روبوت محادثة ودعم مباشر"),
-      l("Custom API integrations", "تكاملات API مخصصة"),
+      l("Themed category browsing", "تصفح فئات بمواضيع"),
+      l("Turn-based team rounds", "جولات جماعية بالتناوب"),
+      l("Live scoring on accuracy and speed", "نقاط مباشرة حسب الصحة والسرعة"),
+      l("Accounts and game history", "حسابات وسجل ألعاب"),
     ],
   },
   muro: {
@@ -75,121 +135,6 @@ export const projectDetails: Record<string, { description: L; features: L[] }> =
       l("Product listing and browsing", "قوائم المنتجات وتصفحها"),
       l("Responsive across devices", "متجاوب على كل الأجهزة"),
       l("Performance-focused loading", "تحميل يركز على الأداء"),
-    ],
-  },
-  "prime-saas": {
-    description: l(
-      "A SaaS platform that helps businesses manage digital services and automate workflows through a clean, bilingual interface.",
-      "منصة SaaS تساعد الشركات على إدارة خدماتها الرقمية وأتمتة سير العمل عبر واجهة نظيفة ثنائية اللغة.",
-    ),
-    features: [
-      l("Multi-service management", "إدارة خدمات متعددة"),
-      l("Dashboard UI", "واجهة لوحة تحكم"),
-      l("Arabic-first, bilingual interface", "واجهة ثنائية اللغة تبدأ بالعربية"),
-      l("Responsive layouts", "تخطيطات متجاوبة"),
-    ],
-  },
-  "lewa-al-hawashem": {
-    description: l(
-      "The official website for the Lewa Al-Hawashem clan in Irbid, Jordan — history, news, galleries, contact and geography, built around an Arabic RTL identity.",
-      "الموقع الرسمي لعشيرة لواء الهواشم في إربد بالأردن — التاريخ والأخبار والمعارض والتواصل والجغرافيا، مبني حول هوية عربية من اليمين لليسار.",
-    ),
-    features: [
-      l("RTL-first layout", "تخطيط يبدأ من اليمين"),
-      l("News search and filtering", "بحث وتصفية للأخبار"),
-      l("Category-filtered gallery", "معرض مصنّف"),
-      l("Interactive Leaflet map", "خريطة Leaflet تفاعلية"),
-    ],
-  },
-  "travel-bank": {
-    description: l(
-      "A responsive company website for a travel agency showcasing packages, destinations and services with motion-driven sections and SEO-friendly routing.",
-      "موقع شركة متجاوب لوكالة سفر يعرض الباقات والوجهات والخدمات بأقسام متحركة وتوجيه صديق لمحركات البحث.",
-    ),
-    features: [
-      l("Package and destination showcase", "عرض الباقات والوجهات"),
-      l("Framer Motion sections", "أقسام متحركة بـ Framer Motion"),
-      l("SEO-friendly routing", "توجيه صديق لمحركات البحث"),
-      l("Responsive layouts", "تخطيطات متجاوبة"),
-    ],
-  },
-  caarbon: {
-    description: l(
-      "A car rental application with product management, OTP authentication and protected routes, persistent cart, wishlist, checkout and Arabic/English support.",
-      "تطبيق لتأجير السيارات بإدارة للمنتجات، وتسجيل دخول بـ OTP ومسارات محمية، وسلة محفوظة، ومفضلة، ودفع، ودعم للعربية والإنجليزية.",
-    ),
-    features: [
-      l("OTP auth with protected routes", "مصادقة OTP ومسارات محمية"),
-      l("Search, filter and categorize", "بحث وتصفية وتصنيف"),
-      l("Persistent cart and wishlist", "سلة ومفضلة محفوظتان"),
-      l("Arabic / English with i18next", "عربي وإنجليزي بـ i18next"),
-    ],
-  },
-  "rawasi-kristal": {
-    description: l(
-      "A website for an interior design studio presenting projects, blogs and design ideas in Arabic and English with SEO features.",
-      "موقع لاستوديو تصميم داخلي يعرض المشاريع والمدونات والأفكار بالعربية والإنجليزية مع مزايا تحسين محركات البحث.",
-    ),
-    features: [l("Project and blog showcase", "عرض المشاريع والمدونة"), l("Arabic / English i18n", "عربي وإنجليزي"), l("SEO features", "مزايا SEO"), l("Responsive layouts", "تخطيطات متجاوبة")],
-  },
-  cleano: {
-    description: l(
-      "A dashboard for a laundry service business with authentication, order management and tracking, and business analytics.",
-      "لوحة تحكم لنشاط خدمات غسيل تشمل المصادقة وإدارة الطلبات وتتبعها وتحليلات الأعمال.",
-    ),
-    features: [
-      l("Auth and user management", "المصادقة وإدارة المستخدمين"),
-      l("Order management and tracking", "إدارة الطلبات وتتبعها"),
-      l("Business analytics", "تحليلات الأعمال"),
-      l("Supabase backend", "خلفية Supabase"),
-    ],
-  },
-  icd: {
-    description: l(
-      "An introductory website for a heavy equipment and spare parts company: catalogs with filtering and sorting, detail pages, media galleries, contact with map, and Arabic/English support.",
-      "موقع تعريفي لشركة معدات ثقيلة وقطع غيار: كتالوجات بتصفية وترتيب، وصفحات تفاصيل، ومعارض وسائط، وتواصل مع خريطة، ودعم للعربية والإنجليزية.",
-    ),
-    features: [
-      l("Catalog filtering, sorting and pagination", "تصفية الكتالوج وترتيبه وتقسيمه لصفحات"),
-      l("Product detail pages", "صفحات تفاصيل المنتجات"),
-      l("Image and video gallery", "معرض صور وفيديو"),
-      l("Arabic / English with i18next", "عربي وإنجليزي بـ i18next"),
-    ],
-  },
-  "fahad-al-nasser": {
-    description: l(
-      "A responsive landing website for a Saudi law firm highlighting legal services and team expertise with restrained motion.",
-      "موقع تعريفي متجاوب لمكتب محاماة سعودي يبرز الخدمات القانونية وخبرات الفريق بحركة هادئة.",
-    ),
-    features: [
-      l("Legal services presentation", "عرض الخدمات القانونية"),
-      l("Team and firm sections", "أقسام الفريق والمكتب"),
-      l("Contact flow", "مسار التواصل"),
-      l("Responsive layouts", "تخطيطات متجاوبة"),
-    ],
-  },
-  "moraco-shop": {
-    description: l(
-      "An e-commerce platform with authentication, category pages and filtering, cart and wishlist, search, an admin dashboard and multilingual support.",
-      "منصة تجارة إلكترونية بمصادقة وصفحات تصنيفات وتصفية وسلة ومفضلة وبحث ولوحة إدارة ودعم لعدة لغات.",
-    ),
-    features: [
-      l("Auth and user management", "المصادقة وإدارة المستخدمين"),
-      l("Category pages and filtering", "صفحات التصنيفات والتصفية"),
-      l("Cart, wishlist and search", "السلة والمفضلة والبحث"),
-      l("Admin dashboard", "لوحة إدارة"),
-    ],
-  },
-  "onedoor-it": {
-    description: l(
-      "A responsive company website for OneDoor IT presenting services, portfolio and contact solutions with shadcn components and motion.",
-      "موقع متجاوب لشركة OneDoor IT يعرض الخدمات والأعمال وحلول التواصل بمكونات shadcn وحركة مدروسة.",
-    ),
-    features: [
-      l("Services and portfolio sections", "أقسام الخدمات والأعمال"),
-      l("shadcn/ui components", "مكونات shadcn/ui"),
-      l("Framer Motion", "حركة بـ Framer Motion"),
-      l("SEO-friendly Next.js", "Next.js صديق لمحركات البحث"),
     ],
   },
 };

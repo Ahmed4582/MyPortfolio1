@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const caseStudies = [
+  ["edfa3ly", "Edfa3ly"],
   ["seazone", "SeaZone"],
   ["meiskan", "Meiskan"],
   ["pos-dashboard", "POS Dashboard"],
@@ -13,10 +14,10 @@ test("archive filters are URL state", async ({ page }) => {
   await expect(page).toHaveURL(/filter=commerce/);
   await expect(filters.getByRole("button", { name: "Commerce" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("button", { name: "Muro Perfume" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Lewa Al-Hawashem" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "SeenSoal" })).toHaveCount(0);
 
   await page.goto("/?filter=multilingual");
-  await expect(page.getByRole("button", { name: "Lewa Al-Hawashem" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "SeenSoal" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Muro Perfume" })).toHaveCount(0);
 });
 
@@ -42,13 +43,10 @@ test("project dialog keeps focus through prev/next and restores it on close", as
   await expect(trigger).toBeFocused();
 });
 
-test("project dialogs are deep-linkable and only show public repositories", async ({ page }) => {
-  await page.goto("/?project=caarbon");
-  await expect(page.getByRole("dialog", { name: "Caarbon" })).toBeVisible();
-  await expect(page.getByTestId("project-dialog").getByRole("link", { name: "Source" })).toHaveAttribute("href", "https://github.com/Ahmed4582/caarbon");
-
+test("project dialogs are deep-linkable and private repositories show no source link", async ({ page }) => {
   await page.goto("/?project=seensoal");
   await expect(page.getByRole("dialog", { name: "SeenSoal" })).toContainText("private repository");
+  await expect(page.getByTestId("project-dialog").getByRole("link", { name: "Source" })).toHaveCount(0);
 });
 
 for (const [slug, title] of caseStudies) {

@@ -169,7 +169,7 @@ export const sitePlugin = ({ budgetKb }: Options): Plugin => {
             title: siteMeta.title[locale],
             description: siteMeta.description[locale],
             url: absolute(locale, "/"),
-            image: `${SITE_URL}/og.jpg`,
+            image: `${SITE_URL}/${locale === "en" ? "og.jpg" : `og-${locale}.jpg`}`,
             locale,
             route: "/",
           }),
@@ -198,8 +198,8 @@ export const sitePlugin = ({ budgetKb }: Options): Plugin => {
       fs.writeFileSync(
         path.join(outDir, "404.html"),
         withPageMeta(template, {
-          title: "Page not found — Ahmed Naser",
-          description: "This page does not exist.",
+          title: ui.notFound.title.en,
+          description: ui.notFound.description.en,
           url: `${SITE_URL}/404`,
           image: `${SITE_URL}/og.jpg`,
           robots: "noindex, follow",

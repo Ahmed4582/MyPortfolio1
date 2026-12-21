@@ -1,5 +1,5 @@
 import { m, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { ArrowDownRight, ArrowUpRight, Command } from "lucide-react";
 import { profile } from "../../content/site";
 import { projects } from "../../content/projects";
@@ -10,20 +10,9 @@ import { usePalette } from "../../lib/palette";
 import { isApplePlatform } from "../../lib/platform";
 import { scrollToId } from "../../lib/scroll";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { SignalField } from "./SignalField";
 
-const TICKER = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Design systems",
-  "RTL / LTR",
-  "Server state",
-  "Accessibility",
-  "Performance budgets",
-  "AI-augmented delivery",
-  "Playwright",
-];
+// Decorative and absolutely positioned, so it can arrive after first paint without moving any layout.
+const SignalField = lazy(() => import("./SignalField").then((module) => ({ default: module.SignalField })));
 
 const Line = ({ children, delay, className }: { children: ReactNode; delay: number; className?: string }) => {
   const reduce = useReducedMotion();
@@ -56,7 +45,7 @@ export const Hero = () => {
     <section id="top" aria-labelledby="hero-title" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-[var(--header)]">
       {desktop && (
         <div className="absolute inset-y-0 end-0 -z-10 w-[60%] [mask-image:linear-gradient(to_right,transparent,black_22%)] rtl:[mask-image:linear-gradient(to_left,transparent,black_22%)]">
-          <SignalField className="h-full w-full" rtl={rtl} />
+          <Suspense fallback={null}><SignalField className="h-full w-full" rtl={rtl} /></Suspense>
         </div>
       )}
 
@@ -102,7 +91,7 @@ export const Hero = () => {
 
         {!desktop && (
           <m.figure {...fade(0.75)} className="relative -mx-[var(--gutter)] mt-12 h-72 border-y border-line">
-            <SignalField className="h-full w-full" rtl={rtl} />
+            <Suspense fallback={null}><SignalField className="h-full w-full" rtl={rtl} /></Suspense>
             <figcaption className="eyebrow absolute bottom-3 start-[var(--gutter)]">{t(ui.hero.figureMobile)}</figcaption>
           </m.figure>
         )}
@@ -120,10 +109,10 @@ export const Hero = () => {
       </m.div>
 
       <div className="relative border-y border-line py-4" aria-hidden="true" dir="ltr">
-        <div className="marquee flex w-max gap-10 whitespace-nowrap font-mono text-xs uppercase tracking-[0.18em] text-muted">
-          {[...TICKER, ...TICKER].map((item, index) => (
-            <span key={`${item}-${index}`} className="flex items-center gap-10">
-              {item}
+        <div className="marquee flex w-max gap-10 whitespace-nowrap font-mono text-xs uppercase tracking-[0.18em] text-muted rtl:tracking-normal">
+          {[...ui.hero.ticker, ...ui.hero.ticker].map((item, index) => (
+            <span key={`${item.en}-${index}`} className="flex items-center gap-10">
+              {t(item)}
               <span className="h-1 w-1 rounded-full bg-signal/70" />
             </span>
           ))}

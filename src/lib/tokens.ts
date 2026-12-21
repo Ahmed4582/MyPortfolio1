@@ -1,6 +1,6 @@
 /**
  * Runtime theme tokens. The signal colour is the one token visitors can change
- * (ADR-006 playground); everything — Tailwind utilities, CSS and the canvas — follows it.
+ * (ADR-007 playground); everything — Tailwind utilities, CSS and the canvas — follows it.
  */
 export const signalSwatches = [
   { id: "lime", hex: "#d4ff3a", name: "Lime" },

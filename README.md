@@ -1,4 +1,4 @@
-# Ahmed Naser — Frontend Engineer
+# Ahmed Naser — Full-Stack Engineer · Frontend-focused
 
 Source of my portfolio: **[my-portfolio1-jade.vercel.app](https://my-portfolio1-jade.vercel.app)**
 
@@ -14,10 +14,10 @@ It is **bilingual**: English at `/` and Arabic at [`/ar`](https://my-portfolio1-
 | **Generative identity** | The hero is a dependency-free Canvas 2D particle system. It drifts through a flow field, then assembles a figure: a robot whose eyes follow the pointer and blink, a neural network, and `</>`. The figures are drawn procedurally and sampled by role (outline, accents, details), so the colour carries meaning. Mirrored in RTL. It follows the design tokens live, pauses when off-screen, and falls back to a static frame under `prefers-reduced-motion`. It replaced a WebGL stack that cost about 230 KB gzip. |
 | **The Shift** | A scroll-pinned essay on how software engineering changes once code is cheap. Chapters advance with scroll progress, and an illustrative readout re-balances where an engineer's effort goes. Screen readers get the whole essay. Reduced motion and small screens get a calm static sequence. |
 | **Live design tokens** | ADR-007 is interactive. Changing the `--signal` token re-themes Tailwind utilities, plain CSS and the canvas, persists across visits, and is applied before first paint. |
-| **Performance budget** | `build/site-plugin.ts` measures initial JavaScript (gzip) and **fails the build** if it goes over budget. Doubling the copy for Arabic did trip the gate. The fix was code-splitting interaction-only code (project dialog, its long-form copy, the contact form), not raising the limit. The numbers are published to `build-stats.json` and rendered live in the *Measured* section. |
+| **Performance budget** | `build/site-plugin.ts` measures initial JavaScript (gzip) and **fails the build** if it goes over budget. Doubling the copy for Arabic did trip the gate. The fix was code-splitting interaction-only code (project dialog, its long-form copy, the contact form, the hero canvas), not raising the limit. The numbers are published to `build-stats.json` and rendered live in the *Measured* section. |
 | **Prerendering** | Every page in every locale gets its own static HTML. Each file carries `lang`/`dir`, title, description, canonical, Open Graph and `hreflang` alternates, so search engines and link previews (LinkedIn, Slack) work without JavaScript. |
 | **Platform first** | The project details, command palette and mobile menu are native `<dialog>` modals. Focus containment, Escape and inert backgrounds come from the browser. Decision records use exclusive `<details name>`. |
-| **URL as state** | Archive filters and open projects live in the query string (`/?filter=multilingual`, `/?project=caarbon`), so every view is a link. |
+| **URL as state** | Archive filters and open projects live in the query string (`/?filter=multilingual`, `/?project=seensoal`), so every view is a link. |
 | **Accessibility** | Keyboard-complete command palette (⌘K / Ctrl K / `/`) using the combobox pattern, WAI-ARIA tabs with roving tabindex, skip link, reduced-motion paths, and focus restoration. All of it is covered by Playwright. |
 | **Type safety** | Strict TypeScript across content, components, the build plugin and the tests. |
 
