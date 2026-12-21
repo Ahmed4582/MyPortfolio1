@@ -40,7 +40,7 @@ export const About = () => {
           <div className="mt-14">
             <h3 className="eyebrow">{t(ui.about.experience)}</h3>
             {experience.map((entry) => (
-              <article key={entry.role.en} className="mt-5 border-t border-line pt-6">
+              <article key={`${entry.org.en}-${entry.period.iso}`} className="mt-5 border-t border-line pt-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <p className="text-xl font-bold tracking-[-0.03em] rtl:tracking-normal">{t(entry.role)} <span className="font-medium text-muted">· {t(entry.org)}</span></p>
                   <p className="font-mono text-xs text-signal"><time dateTime={entry.period.iso}>{t(entry.period.from)}</time> — {t(entry.period.to)}</p>

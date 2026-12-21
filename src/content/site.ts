@@ -13,7 +13,7 @@ export const profile = {
   timezone: "UTC+2",
   since: { label: l("Nov 2023", "نوفمبر 2023"), iso: "2023-11" },
   email: "an2900234@gmail.com",
-  resumeUrl: "https://drive.google.com/file/d/1B_0pJdS0c7PNl0SEM_c8kyuYFyGbh-MC/view?usp=sharing",
+  resumeUrl: "https://drive.google.com/file/d/1OpfL-R_-b38dc6u0Spj9mJjYxjW8eEJ4/view?usp=sharing",
   github: "https://github.com/Ahmed4582",
   linkedin: "https://www.linkedin.com/in/ahmed-naser-95562140b",
 };
