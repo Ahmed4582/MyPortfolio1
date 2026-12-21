@@ -1,6 +1,6 @@
 import { l } from "../i18n/locale";
 
-export const SITE_URL = "https://my-portfolio1-jade.vercel.app";
+export const SITE_URL = "https://www.ahmednasser.online";
 export const REPO_URL = "https://github.com/Ahmed4582/MyPortfolio1";
 export const sourceUrl = (file: string) => `${REPO_URL}/blob/main/${file}`;
 

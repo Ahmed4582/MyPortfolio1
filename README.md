@@ -1,10 +1,10 @@
 # Ahmed Naser — Full-Stack Engineer · Frontend-focused
 
-Source of my portfolio: **[my-portfolio1-jade.vercel.app](https://my-portfolio1-jade.vercel.app)**
+Source of my portfolio: **[www.ahmednasser.online](https://www.ahmednasser.online)**
 
 The site is meant to show how I make frontend decisions, not just what I've shipped. Every claim it makes about engineering is checked by this repo's build or tests.
 
-It is **bilingual**: English at `/` and Arabic at [`/ar`](https://my-portfolio1-jade.vercel.app/ar), fully right-to-left. Both share the same components.
+It is **bilingual**: English at `/` and Arabic at [`/ar`](https://www.ahmednasser.online/ar), fully right-to-left. Both share the same components.
 
 ## What's inside
 
