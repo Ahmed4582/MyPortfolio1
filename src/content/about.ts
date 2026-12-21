@@ -3,7 +3,7 @@ import { l } from "../i18n/locale";
 export const experience = [
   {
     role: l("Frontend Developer", "مطوّر واجهات أمامية"),
-    org: l("Neram · Saudi Arabia (remote)", "نيرام · السعودية (عن بُعد)"),
+    org: l("Niram · Saudi Arabia (remote)", "نيرام · السعودية (عن بُعد)"),
     period: { from: l("Aug 2026", "أغسطس 2026"), to: l("Dec 2026", "ديسمبر 2026"), iso: "2026-08" },
     points: [
       l(
@@ -19,10 +19,10 @@ export const experience = [
   {
     role: l("Frontend Developer", "مطوّر واجهات أمامية"),
     org: l("OnPoint · Kuwait (remote)", "أون بوينت · الكويت (عن بُعد)"),
-    period: { from: l("Dec 2025", "ديسمبر 2025"), to: l("Present", "حتى الآن"), iso: "2025-12" },
+    period: { from: l("Dec 2025", "ديسمبر 2025"), to: l("Jul 2026", "يوليو 2026"), iso: "2025-12" },
     points: [
       l(
-        "Develop and maintain enterprise web applications — CRM, ERP and e-commerce — with React and Next.js.",
+        "Developed and maintained enterprise web applications — CRM, ERP and e-commerce — with React and Next.js.",
         "أطوّر وأصون تطبيقات ويب للمؤسسات — أنظمة CRM وERP وتجارة إلكترونية — بـ React وNext.js.",
       ),
       l(

@@ -55,7 +55,7 @@ export const projectDetails: Record<string, { description: L; features: L[] }> =
   },
   aura: {
     description: l(
-      "An e-commerce platform for Saudi merchants in the spirit of Salla and Zid, built at Neram. The live link is a perfume storefront running on it: Arabic, right-to-left, with promotional banners, category browsing, offers, new arrivals, best sellers and a cart.",
+      "An e-commerce platform for Saudi merchants in the spirit of Salla and Zid, built at Niram. The live link is a perfume storefront running on it: Arabic, right-to-left, with promotional banners, category browsing, offers, new arrivals, best sellers and a cart.",
       "منصة متاجر إلكترونية للتجار في السعودية على غرار سلة وزد، بُنيت في نيرام. الرابط المباشر متجر عطور يعمل عليها: عربي من اليمين لليسار، ببانرات عروض، وتصفح بالتصنيفات، وخصومات، ووصل حديثًا، والأكثر مبيعًا، وسلة مشتريات.",
     ),
     features: [
