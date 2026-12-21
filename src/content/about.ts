@@ -3,6 +3,21 @@ import { l } from "../i18n/locale";
 export const experience = [
   {
     role: l("Frontend Developer", "مطوّر واجهات أمامية"),
+    org: l("Neram · Saudi Arabia (remote)", "نيرام · السعودية (عن بُعد)"),
+    period: { from: l("Aug 2026", "أغسطس 2026"), to: l("Dec 2026", "ديسمبر 2026"), iso: "2026-08" },
+    points: [
+      l(
+        "Built the company’s internal CRM and its admin dashboard.",
+        "بنيت نظام CRM الداخلي للشركة ولوحة الإدارة الخاصة به.",
+      ),
+      l(
+        "Worked on Aura, an e-commerce platform for Saudi merchants in the spirit of Salla and Zid.",
+        "عملت على أورا، منصة متاجر إلكترونية للتجار في السعودية على غرار سلة وزد.",
+      ),
+    ],
+  },
+  {
+    role: l("Frontend Developer", "مطوّر واجهات أمامية"),
     org: l("OnPoint · Kuwait (remote)", "أون بوينت · الكويت (عن بُعد)"),
     period: { from: l("Dec 2025", "ديسمبر 2025"), to: l("Present", "حتى الآن"), iso: "2025-12" },
     points: [

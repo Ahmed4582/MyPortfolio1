@@ -133,10 +133,10 @@ export const projects: Project[] = [
     slug: "aura",
     title: l("Aura", "أورا"),
     domain: "commerce",
-    category: l("Perfume e-commerce, Saudi Arabia", "متجر عطور في السعودية"),
+    category: l("E-commerce platform, Saudi Arabia", "منصة متاجر إلكترونية في السعودية"),
     summary: l(
-      "An Arabic RTL storefront for a perfume retailer: promotions, categories, offers and cart.",
-      "متجر عربي من اليمين لليسار لعطور فاخرة: عروض وتصنيفات وخصومات وسلة مشتريات.",
+      "An e-commerce platform for Saudi merchants in the spirit of Salla and Zid, shown here through a perfume storefront.",
+      "منصة متاجر إلكترونية للتجار في السعودية على غرار سلة وزد، معروضة هنا من خلال متجر عطور.",
     ),
     stack: ["HTML", "CSS", "JavaScript"],
     image: img("aura"),
